@@ -13,7 +13,8 @@ export default function TermsLayout() {
   return (
     <LegalPage
       title="Terms of Service"
-      lastUpdated="November 2, 2024"
+      lastUpdated="October 2, 2026"
+      relatedLink={{ label: 'Privacy Policy', href: '/privacy-policy' }}
       sections={[
         {
           heading: '1. Acceptance of Terms',

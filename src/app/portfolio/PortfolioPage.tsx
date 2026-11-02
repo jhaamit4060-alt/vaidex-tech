@@ -29,22 +29,24 @@ export function PortfolioPage() {
 
   return (
     <>
-      <section className="relative py-24 lg:py-36 bg-neutral-50 dark:bg-neutral-950 overflow-hidden" aria-labelledby="portfolio-hero-heading">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-500/10 via-transparent to-purple-500/10 dark:from-indigo-500/5 dark:to-purple-500/5" aria-hidden="true" />
+      <section className="relative py-20 lg:py-28 xl:py-32 bg-white dark:bg-neutral-950 overflow-hidden" aria-labelledby="portfolio-hero-heading">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-500/8 via-transparent to-purple-500/8 dark:from-indigo-500/4 dark:to-purple-500/4" aria-hidden="true" />
+        <div className="absolute inset-0 opacity-[0.015]" style={{ backgroundImage: 'radial-gradient(circle, #6366f1 1px, transparent 1px)', backgroundSize: '80px 80px' }} aria-hidden="true" />
+
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
+            transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="text-center max-w-4xl mx-auto"
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/30 text-brand-600 dark:text-brand-400 text-sm font-medium mb-4">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/30 text-brand-600 dark:text-brand-400 text-sm font-medium mb-6">
               Selected Work
             </span>
-            <h1 id="portfolio-hero-heading" className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight text-neutral-900 dark:text-white mb-6">
+            <h1 id="portfolio-hero-heading" className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-neutral-900 dark:text-white mb-6">
               Projects That <span className="gradient-text">Matter</span>
             </h1>
-            <p className="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-lg sm:text-xl lg:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-3xl mx-auto">
               Real projects for real businesses. Each one solved a specific problem and delivered measurable outcomes. No template work — only custom solutions.
             </p>
           </motion.div>
@@ -88,7 +90,7 @@ export function PortfolioPage() {
 
       <section className="py-20 lg:py-28 bg-white dark:bg-neutral-950" aria-labelledby="projects-list-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 xl:gap-8">
             {filteredProjects.map((project, index) => (
               <motion.article
                 key={project.id}
@@ -103,51 +105,59 @@ export function PortfolioPage() {
                   rel={project.liveUrl ? 'noopener noreferrer' : undefined}
                   className="block"
                 >
-                  <Card variant="interactive" padding="none" className="h-full overflow-hidden relative">
-                    <div className="aspect-video relative overflow-hidden">
+                  <Card variant="interactive" padding="none" className="h-full overflow-hidden relative bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+                    <div className="relative aspect-[16/9] overflow-hidden bg-neutral-100 dark:bg-neutral-900">
                       <div className="absolute inset-0 bg-neutral-200 dark:bg-neutral-800 animate-shimmer" aria-hidden="true" />
                       {project.thumbnail && (
                         <Image
                           src={project.thumbnail}
-                          alt=""
+                          alt={`${project.title} - ${project.category} project screenshot`}
                           fill
                           className="object-cover transition-transform duration-700 group-hover:scale-105"
-                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           loading="lazy"
+                          placeholder="blur"
+                          blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
                         />
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true" />
+                      
+                      {/* Top badges */}
                       <div className="absolute top-4 left-4 right-4 flex items-start justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-1 rounded-full bg-white/90 dark:bg-neutral-900/90 backdrop-blur text-xs font-medium text-neutral-900 dark:text-white">
+                          <span className="px-3 py-1.5 rounded-full bg-white/90 dark:bg-neutral-900/90 backdrop-blur text-xs font-semibold text-neutral-900 dark:text-white shadow-sm">
                             {project.category}
                           </span>
                         </div>
                         <div className="flex items-center gap-2">
                           {project.isClientProject && (
-                            <span className="px-2 py-1 rounded-full bg-white/90 dark:bg-neutral-900/90 backdrop-blur text-xs font-medium text-neutral-900 dark:text-white flex items-center gap-1">
-                              <Building2 className="h-3 w-3" aria-hidden="true" />
+                            <span className="px-3 py-1.5 rounded-full bg-white/90 dark:bg-neutral-900/90 backdrop-blur text-xs font-semibold text-neutral-900 dark:text-white shadow-sm flex items-center gap-1.5">
+                              <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
                               Client
                             </span>
                           )}
                           {!project.isClientProject && (
-                            <span className="px-2 py-1 rounded-full bg-white/90 dark:bg-neutral-900/90 backdrop-blur text-xs font-medium text-purple-600 dark:text-purple-400 flex items-center gap-1">
-                              <FlaskConical className="h-3 w-3" aria-hidden="true" />
+                            <span className="px-3 py-1.5 rounded-full bg-white/90 dark:bg-neutral-900/90 backdrop-blur text-xs font-semibold text-purple-600 dark:text-purple-400 shadow-sm flex items-center gap-1.5">
+                              <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
                               Product
                             </span>
                           )}
                         </div>
                       </div>
-                      <div className="absolute bottom-4 left-4 right-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex items-center justify-between px-4 py-3">
-                        <div className="flex items-center gap-2 text-white">
-                          <span className="text-sm font-medium">{project.year}</span>
+
+                      {/* Bottom info bar */}
+                      <div className="absolute bottom-4 left-4 right-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <span className="px-3 py-1.5 rounded-full bg-white/20 backdrop-blur text-white text-sm font-medium">
+                            {project.year}
+                          </span>
                         </div>
                         {project.liveUrl && (
                           <a
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2 rounded-xl bg-white/20 backdrop-blur text-white hover:bg-white/30 transition-colors"
+                            className="p-2.5 rounded-xl bg-white/20 backdrop-blur text-white hover:bg-white/30 transition-colors"
                             aria-label={`Visit ${project.title} live site`}
                             onClick={e => e.stopPropagation()}
                           >
@@ -158,23 +168,23 @@ export function PortfolioPage() {
                     </div>
 
                     <div className="p-6 space-y-4">
-                      <h3 className="text-xl font-semibold text-neutral-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors line-clamp-2">
+                      <h3 className="text-lg font-semibold text-neutral-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors line-clamp-2 leading-snug">
                         {project.title}
                       </h3>
 
-                      <p className="text-neutral-600 dark:text-neutral-400 line-clamp-3 leading-relaxed">
+                      <p className="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-3 leading-relaxed">
                         {project.description}
                       </p>
 
                       <div className="flex flex-wrap gap-2 pt-2">
-                        {project.technologies.slice(0, 4).map(tech => (
-                          <span key={tech} className="px-2 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-xs text-neutral-600 dark:text-neutral-400">
+                        {project.technologies.slice(0, 5).map(tech => (
+                          <span key={tech} className="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-xs text-neutral-600 dark:text-neutral-400">
                             {tech}
                           </span>
                         ))}
-                        {project.technologies.length > 4 && (
-                          <span className="px-2 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-xs text-neutral-500 dark:text-neutral-500">
-                            +{project.technologies.length - 4} more
+                        {project.technologies.length > 5 && (
+                          <span className="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-xs text-neutral-500 dark:text-neutral-500">
+                            +{project.technologies.length - 5} more
                           </span>
                         )}
                       </div>

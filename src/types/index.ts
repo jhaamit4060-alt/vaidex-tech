@@ -57,6 +57,9 @@ export interface Product {
   status: 'live' | 'coming-soon' | 'beta';
   logo?: string;
   heroImage?: string;
+  productType?: 'internal' | 'client';
+  accentColor?: string;
+  accentGradient?: string;
 }
 
 export interface Project {

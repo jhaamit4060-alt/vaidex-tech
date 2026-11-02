@@ -13,7 +13,8 @@ export default function PrivacyPolicyLayout() {
   return (
     <LegalPage
       title="Privacy Policy"
-      lastUpdated="November 2, 2024"
+      lastUpdated="october 2, 2026"
+      relatedLink={{ label: 'Terms of Service', href: '/terms' }}
       sections={[
         {
           heading: '1. Introduction',

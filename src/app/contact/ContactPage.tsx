@@ -4,12 +4,18 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { cn } from '@/lib/utils';
+import { siteConfig, contactCardConfig, processSteps } from '@/config/site';
 import { contactFormSchema, budgetOptions, industryOptions, serviceOptions, type ContactFormData } from '@/lib/validation';
 import { Button } from '@/components/ui/Button';
 import { Input, Textarea, Select } from '@/components/ui/Form';
 import { Card } from '@/components/ui/Card';
-import { CheckCircle, AlertCircle, Loader2, Mail, Phone, MapPin, Clock, ArrowRight } from 'lucide-react';
+import { CheckCircle, AlertCircle, Loader2, Mail, Phone, ArrowRight, Globe, MessageSquare } from 'lucide-react';
+
+const iconMap = {
+  mail: Mail,
+  phone: Phone,
+  globe: Globe,
+} as const;
 
 export function ContactPage() {
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -22,6 +28,11 @@ export function ContactPage() {
     formState: { errors, isSubmitting },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactFormSchema),
+    defaultValues: {
+      industry: '',
+      service: '',
+      budget: '',
+    },
   });
 
   const onSubmit = async (data: ContactFormData) => {
@@ -51,76 +62,89 @@ export function ContactPage() {
 
   return (
     <>
-      <section className="relative py-24 lg:py-36 bg-neutral-50 dark:bg-neutral-950 overflow-hidden" aria-labelledby="contact-hero-heading">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-500/10 via-transparent to-purple-500/10 dark:from-indigo-500/5 dark:to-purple-500/5" aria-hidden="true" />
+      {/* Hero Section */}
+      <section className="relative py-12 lg:py-20 xl:py-24 bg-neutral-50 dark:bg-neutral-950 overflow-hidden" aria-labelledby="contact-hero-heading">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-500/8 via-transparent to-purple-500/8 dark:from-indigo-500/4 dark:to-purple-500/4" aria-hidden="true" />
+        <div className="absolute inset-0 opacity-[0.015]" style={{ backgroundImage: 'radial-gradient(circle, #6366f1 1px, transparent 1px)', backgroundSize: '80px 80px' }} aria-hidden="true" />
+        
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
+            transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="max-w-3xl"
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/30 text-brand-600 dark:text-brand-400 text-sm font-medium mb-4">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/30 text-brand-600 dark:text-brand-400 text-sm font-medium mb-5">
               Get in Touch
             </span>
-            <h1 id="contact-hero-heading" className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1] tracking-tight text-neutral-900 dark:text-white mb-6">
+            <h1 id="contact-hero-heading" className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-neutral-900 dark:text-white mb-6">
               Let&apos;s Build Something <br />
               <span className="gradient-text">Meaningful</span>
             </h1>
-            <p className="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <p className="text-lg sm:text-xl lg:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
               Every great partnership starts with a conversation. Tell us about your challenges, goals, and vision — we&apos;ll share how we can help.
             </p>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-16 lg:py-20 bg-white dark:bg-neutral-950" aria-labelledby="contact-info-heading">
+      {/* Contact Information Cards */}
+      <section className="py-8 lg:py-12 bg-white dark:bg-neutral-950" aria-labelledby="contact-info-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
-            className="grid md:grid-cols-3 gap-8 mb-16"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            <div className="text-center p-6">
-              <div className="w-14 h-14 rounded-2xl bg-brand-50 dark:bg-brand-950/30 flex items-center justify-center mx-auto mb-4">
-                <Mail className="h-7 w-7 text-brand-600 dark:text-brand-400" aria-hidden="true" />
-              </div>
-              <h3 className="text-lg font-semibold text-neutral-900 dark:text-white mb-2">Email Us</h3>
-              <p className="text-neutral-600 dark:text-neutral-400">hello@techvantage.io</p>
-              <p className="text-neutral-600 dark:text-neutral-400">We typically respond within 24 hours.</p>
-            </div>
-
-            <div className="text-center p-6">
-              <div className="w-14 h-14 rounded-2xl bg-brand-50 dark:bg-brand-950/30 flex items-center justify-center mx-auto mb-4">
-                <Phone className="h-7 w-7 text-brand-600 dark:text-brand-400" aria-hidden="true" />
-              </div>
-              <h3 className="text-lg font-semibold text-neutral-900 dark:text-white mb-2">Call Us</h3>
-              <p className="text-neutral-600 dark:text-neutral-400">+91 80 1234 5678</p>
-              <p className="text-neutral-600 dark:text-neutral-400">Mon-Fri, 9AM-6PM IST</p>
-            </div>
-
-            <div className="text-center p-6">
-              <div className="w-14 h-14 rounded-2xl bg-brand-50 dark:bg-brand-950/30 flex items-center justify-center mx-auto mb-4">
-                <MapPin className="h-7 w-7 text-brand-600 dark:text-brand-400" aria-hidden="true" />
-              </div>
-              <h3 className="text-lg font-semibold text-neutral-900 dark:text-white mb-2">Visit Us</h3>
-              <p className="text-neutral-600 dark:text-neutral-400">Bangalore, Karnataka, India</p>
-              <p className="text-neutral-600 dark:text-neutral-400">Remote-first, global reach.</p>
-            </div>
+            {contactCardConfig.map((card, index) => {
+              const Icon = iconMap[card.icon];
+              return (
+                <motion.article
+                  key={card.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-100px' }}
+                  transition={{ delay: index * 0.1 }}
+                  className="group relative p-6 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-brand-300/50 dark:hover:border-brand-700/50 hover:shadow-lg hover:shadow-brand-500/10 transition-all duration-300"
+                >
+                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style={{ background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)' }}>
+                    <Icon className="h-6 w-6 text-white" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-neutral-900 dark:text-white mb-2">{card.title}</h3>
+                  <p className="text-neutral-900 dark:text-white font-medium text-base mb-1.5">{card.primary}</p>
+                  <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-5 leading-relaxed">{card.secondary}</p>
+                  {card.href && card.hrefLabel && (
+                    <a
+                      href={card.href}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition-colors"
+                    >
+                      {card.hrefLabel}
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </a>
+                  )}
+                </motion.article>
+              );
+            })}
           </motion.div>
+        </div>
+      </section>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            className="grid lg:grid-cols-3 gap-8"
-          >
-            <div className="lg:col-span-2">
-              <Card variant="elevated" padding="lg">
-                <h2 id="contact-info-heading" className="text-2xl sm:text-3xl font-bold text-neutral-900 dark:text-white mb-6">
+      {/* Contact Form + What Happens Next */}
+      <section className="py-8 lg:py-16 bg-neutral-50 dark:bg-neutral-950" aria-labelledby="form-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-[2fr_1fr] gap-8 lg:gap-12 items-start">
+            {/* Contact Form */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-100px' }}
+            >
+              <Card variant="elevated" padding="lg" className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                <h2 id="form-heading" className="text-2xl sm:text-3xl font-bold text-neutral-900 dark:text-white mb-2">
                   Send Us a Message
                 </h2>
+                <p className="text-neutral-600 dark:text-neutral-400 mb-6">Fill in the details below and we&apos;ll get back to you within one business day.</p>
 
                 {submitStatus === 'success' && (
                   <motion.div
@@ -152,8 +176,8 @@ export function ContactPage() {
                   </motion.div>
                 )}
 
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
-                  <div className="grid sm:grid-cols-2 gap-4">
+                <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+                  <div className="grid sm:grid-cols-2 gap-5">
                     <Input
                       label="Full Name"
                       placeholder="John Doe"
@@ -168,7 +192,7 @@ export function ContactPage() {
                     />
                   </div>
 
-                  <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="grid sm:grid-cols-2 gap-5">
                     <Input
                       label="Business Email"
                       type="email"
@@ -186,7 +210,7 @@ export function ContactPage() {
                     />
                   </div>
 
-                  <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="grid sm:grid-cols-2 gap-5">
                     <Select
                       label="Industry"
                       placeholder="Select your industry"
@@ -239,68 +263,85 @@ export function ContactPage() {
 
                   <p className="text-center text-sm text-neutral-500 dark:text-neutral-400">
                     By submitting, you agree to our{' '}
-                    <a href="/privacy-policy" className="underline hover:text-brand-600 dark:hover:text-brand-400">Privacy Policy</a>{' '}
+                    <a href={siteConfig.legal.privacyPolicyUrl} className="underline hover:text-brand-600 dark:hover:text-brand-400">Privacy Policy</a>{' '}
                     and{' '}
-                    <a href="/terms" className="underline hover:text-brand-600 dark:hover:text-brand-400">Terms of Service</a>.
+                    <a href={siteConfig.legal.termsOfServiceUrl} className="underline hover:text-brand-600 dark:hover:text-brand-400">Terms of Service</a>.
                   </p>
                 </form>
               </Card>
-            </div>
+            </motion.div>
 
-            <div>
-              <Card variant="outlined" padding="lg" className="h-full sticky top-24">
-                <h3 className="text-xl font-semibold text-neutral-900 dark:text-white mb-6">What Happens Next?</h3>
-                <ol className="space-y-6" role="list">
-                  <li className="flex gap-4">
-                    <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-brand-600 dark:text-brand-400 font-bold">1</div>
-                    <div>
-                      <h4 className="font-medium text-neutral-900 dark:text-white mb-1">We Review</h4>
-                      <p className="text-sm text-neutral-600 dark:text-neutral-400">Our team reviews your enquiry within 4 business hours.</p>
-                    </div>
-                  </li>
-                  <li className="flex gap-4">
-                    <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-brand-600 dark:text-brand-400 font-bold">2</div>
-                    <div>
-                      <h4 className="font-medium text-neutral-900 dark:text-white mb-1">Discovery Call</h4>
-                      <p className="text-sm text-neutral-600 dark:text-neutral-400">We schedule a 30-min call to understand your needs deeply.</p>
-                    </div>
-                  </li>
-                  <li className="flex gap-4">
-                    <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-brand-600 dark:text-brand-400 font-bold">3</div>
-                    <div>
-                      <h4 className="font-medium text-neutral-900 dark:text-white mb-1">Proposal</h4>
-                      <p className="text-sm text-neutral-600 dark:text-neutral-400">We send a detailed proposal with scope, timeline, and pricing.</p>
-                    </div>
-                  </li>
-                  <li className="flex gap-4">
-                    <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-brand-600 dark:text-brand-400 font-bold">4</div>
-                    <div>
-                      <h4 className="font-medium text-neutral-900 dark:text-white mb-1">Kickoff</h4>
-                      <p className="text-sm text-neutral-600 dark:text-neutral-400">Once approved, we start with a structured kickoff workshop.</p>
-                    </div>
-                  </li>
+            {/* What Happens Next Panel */}
+            <motion.aside
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-100px' }}
+              transition={{ delay: 0.1 }}
+              className="lg:sticky lg:top-28 lg:self-start"
+            >
+              <Card variant="outlined" padding="lg" className="bg-white/80 dark:bg-neutral-950/80 backdrop-blur-xl border-neutral-200 dark:border-neutral-800 h-full">
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)' }}>
+                    <MessageSquare className="h-5 w-5 text-white" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-neutral-900 dark:text-white">What Happens Next?</h3>
+                </div>
+
+                <ol className="space-y-4 relative" role="list">
+                  {/* Connecting line */}
+                  <div className="absolute left-5 top-10 bottom-10 w-0.5 bg-gradient-to-b from-brand-500/30 to-transparent" aria-hidden="true" />
+                  
+                  {processSteps.map((step, index) => (
+                    <motion.li
+                      key={step.number}
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.1 + index * 0.1 }}
+                      className="relative pl-14 flex gap-4"
+                    >
+                      <div className="absolute left-0 top-1 flex-shrink-0 w-10 h-10 rounded-full bg-white dark:bg-neutral-900 border-2 border-neutral-200 dark:border-neutral-700 flex items-center justify-center text-sm font-bold relative z-10" style={{ color: '#4f46e5' }}>
+                        {step.number}
+                      </div>
+                      <div className="flex-1 pt-1">
+                        <h4 className="font-medium text-neutral-900 dark:text-white mb-1">{step.title}</h4>
+                        <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">{step.description}</p>
+                      </div>
+                    </motion.li>
+                  ))}
                 </ol>
 
-                <div className="mt-8 pt-8 border-t border-neutral-200 dark:border-neutral-800">
-                  <h4 className="font-medium text-neutral-900 dark:text-white mb-4">Prefer Direct Contact?</h4>
+                <div className="mt-6 pt-5 border-t border-neutral-200 dark:border-neutral-800 space-y-3">
+                  <h4 className="font-medium text-neutral-900 dark:text-white">Prefer Direct Contact?</h4>
                   <div className="space-y-3">
-                    <a href="mailto:hello@techvantage.io" className="flex items-center gap-3 text-neutral-600 dark:text-neutral-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-                      <Mail className="h-5 w-5 text-brand-600 dark:text-brand-400" aria-hidden="true" />
-                      <span>hello@techvantage.io</span>
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="flex items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                    >
+                      <Mail className="h-4 w-4 text-brand-600 dark:text-brand-400 flex-shrink-0" aria-hidden="true" />
+                      <span>{siteConfig.email}</span>
                     </a>
-                    <a href="tel:+918012345678" className="flex items-center gap-3 text-neutral-600 dark:text-neutral-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-                      <Phone className="h-5 w-5 text-brand-600 dark:text-brand-400" aria-hidden="true" />
-                      <span>+91 80 1234 5678</span>
+                    <a
+                      href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}
+                      className="flex items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                    >
+                      <Phone className="h-4 w-4 text-brand-600 dark:text-brand-400 flex-shrink-0" aria-hidden="true" />
+                      <span>{siteConfig.phone}</span>
                     </a>
-                    <a href="https://linkedin.com/company/techvantage" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-neutral-600 dark:text-neutral-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
-                      <svg className="h-5 w-5 text-brand-600 dark:text-brand-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    <a
+                      href={siteConfig.socialLinks.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                    >
+                      <Globe className="h-4 w-4 text-brand-600 dark:text-brand-400 flex-shrink-0" aria-hidden="true" />
                       <span>LinkedIn</span>
                     </a>
                   </div>
                 </div>
               </Card>
-            </div>
-          </motion.div>
+            </motion.aside>
+          </div>
         </div>
       </section>
     </>
