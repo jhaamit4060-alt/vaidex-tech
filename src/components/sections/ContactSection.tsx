@@ -14,7 +14,10 @@ import {
   type ContactFormData,
 } from '@/lib/validation';
 import { ArrowRight, CheckCircle2, AlertCircle, Loader2, Mail, Phone, MapPin } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { companyInfo } from '@/data/company';
+import { siteConfig } from '@/config/site';
+import { trackEvent } from '@/lib/analytics';
 
 export function ContactSection() {
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -36,6 +39,7 @@ export function ContactSection() {
       service: '',
       budget: '',
       description: '',
+      website: '',
     },
   });
 
@@ -55,6 +59,7 @@ export function ContactSection() {
       const result = await response.json();
 
       if (response.ok && result.success) {
+        trackEvent('contact_submit', { service: data.service, budget: data.budget, source: 'homepage' });
         setSubmitStatus('success');
         reset();
       } else {
@@ -70,7 +75,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-20 lg:py-32 bg-white dark:bg-neutral-950 relative overflow-hidden"
+      className="py-20 lg:py-28 bg-[#F8FAFC] dark:bg-neutral-950 border-t border-neutral-200/60 dark:border-neutral-800 relative overflow-hidden"
       aria-labelledby="contact-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
@@ -80,28 +85,28 @@ export function ContactSection() {
           viewport={{ once: true, margin: '-100px' }}
           className="text-center mb-16 lg:mb-20"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/30 text-brand-600 dark:text-brand-400 text-sm font-medium mb-4">
+          <span className="section-eyebrow inline-block text-brand-600 dark:text-brand-400 mb-3">
             Start a Conversation
           </span>
           <h2
             id="contact-heading"
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white mb-6 tracking-tight"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white mb-5 tracking-tight"
           >
-            Let&apos;s Build <span className="gradient-text">Something Meaningful</span>
+            Tell Us What You&apos;re Building
           </h2>
           <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-            Tell us about your business challenge and let&apos;s explore how technology can help.
+            Send a brief note about your workflow or project. An engineer will reply with a realistic scope, timeline, and ballpark cost within 24 hours.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Form Column */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-8 bg-neutral-50 dark:bg-neutral-900/90 border border-neutral-200/80 dark:border-neutral-800 rounded-3xl p-6 sm:p-10 shadow-sm"
+            className="lg:col-span-8 bg-white dark:bg-neutral-900/90 border border-neutral-200/60 dark:border-neutral-800 rounded-3xl p-6 sm:p-10 shadow-premium"
           >
             <AnimatePresence mode="wait">
               {submitStatus === 'success' ? (
@@ -237,7 +242,7 @@ export function ContactSection() {
                       </>
                     ) : (
                       <>
-                        Let&apos;s Build Something Meaningful
+                        Send Project Brief
                         <ArrowRight className="h-5 w-5" aria-hidden="true" />
                       </>
                     )}
@@ -253,6 +258,14 @@ export function ContactSection() {
                       Terms of Service
                     </a>.
                   </p>
+                  <input
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                    {...register('website')}
+                  />
                 </form>
               )}
             </AnimatePresence>
@@ -272,6 +285,19 @@ export function ContactSection() {
               </h3>
               
               <div className="space-y-4 text-sm">
+                <a
+                  href={`https://wa.me/${siteConfig.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Hi VaidexTech team, I would like to discuss a software / automation project.')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition-colors font-semibold"
+                >
+                  <span className="flex items-center gap-3">
+                    <WhatsAppIcon className="h-5 w-5 flex-shrink-0" />
+                    <span>Instant WhatsApp Consultation</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 flex-shrink-0" />
+                </a>
+
                 <a
                   href={`mailto:${companyInfo.email}`}
                   className="flex items-center gap-3.5 p-3 rounded-xl bg-white dark:bg-neutral-800/80 border border-neutral-200/60 dark:border-neutral-700/60 text-neutral-700 dark:text-neutral-200 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"

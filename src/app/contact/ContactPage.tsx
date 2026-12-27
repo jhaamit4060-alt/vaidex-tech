@@ -1,15 +1,28 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { useForm } from 'react-hook-form';
+import { useForm, type UseFormSetValue } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { siteConfig, contactCardConfig, processSteps } from '@/config/site';
-import { contactFormSchema, budgetOptions, industryOptions, serviceOptions, type ContactFormData } from '@/lib/validation';
+import {
+  contactFormSchema,
+  budgetOptions,
+  industryOptions,
+  serviceOptions,
+  resolveServiceParam,
+  resolveIndustryParam,
+  resolveBudgetParam,
+  type ContactFormData,
+} from '@/lib/validation';
 import { Button } from '@/components/ui/Button';
 import { Input, Textarea, Select } from '@/components/ui/Form';
 import { Card } from '@/components/ui/Card';
-import { CheckCircle, AlertCircle, Loader2, Mail, Phone, ArrowRight, Globe, MessageSquare } from 'lucide-react';
+import { CheckCircle, AlertCircle, Loader2, Mail, Phone, ArrowRight, Globe, MessageSquare, ShieldCheck } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
+import { DiscoveryCallBooking } from '@/components/contact/DiscoveryCallBooking';
+import { trackEvent } from '@/lib/analytics';
 
 const iconMap = {
   mail: Mail,
@@ -17,21 +30,46 @@ const iconMap = {
   globe: Globe,
 } as const;
 
+function ContactQueryPrefiller({ setValue }: { setValue: UseFormSetValue<ContactFormData> }) {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const resolvedService = resolveServiceParam(searchParams.get('service'));
+    const resolvedIndustry = resolveIndustryParam(searchParams.get('industry'));
+    const resolvedBudget = resolveBudgetParam(searchParams.get('budget'));
+
+    if (resolvedService) setValue('service', resolvedService, { shouldValidate: false });
+    if (resolvedIndustry) setValue('industry', resolvedIndustry, { shouldValidate: false });
+    if (resolvedBudget) setValue('budget', resolvedBudget, { shouldValidate: false });
+  }, [searchParams, setValue]);
+
+  return null;
+}
+
 export function ContactPage() {
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [preferredSlot, setPreferredSlot] = useState('');
 
   const {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
+      fullName: '',
+      companyName: '',
+      email: '',
+      phone: '',
       industry: '',
       service: '',
       budget: '',
+      description: '',
+      preferredSlot: '',
+      website: '',
     },
   });
 
@@ -43,7 +81,7 @@ export function ContactPage() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, preferredSlot }),
       });
 
       const result = await response.json();
@@ -52,7 +90,9 @@ export function ContactPage() {
         throw new Error(result.message || 'Something went wrong. Please try again.');
       }
 
+      trackEvent('contact_submit', { service: data.service, budget: data.budget });
       setSubmitStatus('success');
+      setPreferredSlot('');
       reset();
     } catch (error) {
       setSubmitStatus('error');
@@ -74,15 +114,14 @@ export function ContactPage() {
             transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="max-w-3xl"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/30 text-brand-600 dark:text-brand-400 text-sm font-medium mb-5">
+            <span className="section-eyebrow inline-block text-brand-600 dark:text-brand-400 mb-4">
               Get in Touch
             </span>
-            <h1 id="contact-hero-heading" className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-neutral-900 dark:text-white mb-6">
-              Let&apos;s Build Something <br />
-              <span className="gradient-text">Meaningful</span>
+            <h1 id="contact-hero-heading" className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-neutral-900 dark:text-white mb-6">
+              Tell Us What You&apos;re Building
             </h1>
-            <p className="text-lg sm:text-xl lg:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
-              Every great partnership starts with a conversation. Tell us about your challenges, goals, and vision — we&apos;ll share how we can help.
+            <p className="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
+              Share your workflow, timeline, and budget range. An engineer will review it and reply with a realistic scope and estimate.
             </p>
           </motion.div>
         </div>
@@ -176,19 +215,25 @@ export function ContactPage() {
                   </motion.div>
                 )}
 
+                <Suspense fallback={null}>
+                  <ContactQueryPrefiller setValue={setValue} />
+                </Suspense>
+
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
                   <div className="grid sm:grid-cols-2 gap-5">
                     <Input
                       label="Full Name"
-                      placeholder="John Doe"
+                      placeholder="e.g. Rahul Sharma"
                       error={errors.fullName?.message}
                       {...register('fullName')}
                       required
                     />
                     <Input
-                      label="Company Name"
-                      placeholder="Acme Inc."
+                      label="Company / Brand Name"
+                      placeholder="e.g. Acme Health Technologies"
+                      error={errors.companyName?.message}
                       {...register('companyName')}
+                      required
                     />
                   </div>
 
@@ -196,17 +241,18 @@ export function ContactPage() {
                     <Input
                       label="Business Email"
                       type="email"
-                      placeholder="john@company.com"
+                      placeholder="rahul@company.com"
                       error={errors.email?.message}
                       {...register('email')}
                       required
                     />
                     <Input
-                      label="Phone Number"
+                      label="Phone / WhatsApp Number"
                       type="tel"
                       placeholder="+91 98765 43210"
                       error={errors.phone?.message}
                       {...register('phone')}
+                      required
                     />
                   </div>
 
@@ -247,6 +293,20 @@ export function ContactPage() {
                     required
                   />
 
+                  <input
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                    {...register('website')}
+                  />
+
+                  <DiscoveryCallBooking
+                    selectedSlot={preferredSlot}
+                    onSelectSlot={setPreferredSlot}
+                  />
+
                   <Button type="submit" size="xl" className="w-full gap-2" disabled={isSubmitting || submitStatus === 'submitting'}>
                     {submitStatus === 'submitting' ? (
                       <>
@@ -255,7 +315,7 @@ export function ContactPage() {
                       </>
                     ) : (
                       <>
-                        Let&apos;s Build Something Meaningful
+                        Send Project Brief
                         <ArrowRight className="h-5 w-5" aria-hidden="true" />
                       </>
                     )}
@@ -312,8 +372,20 @@ export function ContactPage() {
                 </ol>
 
                 <div className="mt-6 pt-5 border-t border-neutral-200 dark:border-neutral-800 space-y-3">
-                  <h4 className="font-medium text-neutral-900 dark:text-white">Prefer Direct Contact?</h4>
-                  <div className="space-y-3">
+                  <h4 className="font-medium text-neutral-900 dark:text-white">Prefer Instant Direct Contact?</h4>
+                  <a
+                    href={`https://wa.me/${siteConfig.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Hi VaidexTech team, I would like to discuss a software / automation project.')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition-colors font-medium text-sm"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <WhatsAppIcon className="h-5 w-5 flex-shrink-0" />
+                      Chat with an Architect on WhatsApp
+                    </span>
+                    <ArrowRight className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+                  </a>
+                  <div className="space-y-3 pt-1">
                     <a
                       href={`mailto:${siteConfig.email}`}
                       className="flex items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
@@ -328,15 +400,10 @@ export function ContactPage() {
                       <Phone className="h-4 w-4 text-brand-600 dark:text-brand-400 flex-shrink-0" aria-hidden="true" />
                       <span>{siteConfig.phone}</span>
                     </a>
-                    <a
-                      href={siteConfig.socialLinks.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
-                    >
-                      <Globe className="h-4 w-4 text-brand-600 dark:text-brand-400 flex-shrink-0" aria-hidden="true" />
-                      <span>LinkedIn</span>
-                    </a>
+                    <div className="flex items-center gap-2.5 text-xs text-neutral-500 dark:text-neutral-400 pt-1">
+                      <ShieldCheck className="h-4 w-4 text-brand-600 dark:text-brand-400 flex-shrink-0" aria-hidden="true" />
+                      <span>NDA-ready • 100% IP &amp; repository ownership</span>
+                    </div>
                   </div>
                 </div>
               </Card>

@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { testimonials } from '@/data/company';
 import { Card } from '@/components/ui/Card';
-import { Quote, ArrowRight, Building } from 'lucide-react';
+import { Quote, ArrowRight, Building, Star } from 'lucide-react';
 import Link from 'next/link';
 
 export function Testimonials() {
@@ -11,7 +11,7 @@ export function Testimonials() {
 
   return (
     <section
-      className="py-20 lg:py-32 bg-white dark:bg-neutral-950 border-t border-neutral-200/80 dark:border-neutral-800 relative overflow-hidden"
+      className="py-20 lg:py-28 bg-[#FBF9F5] dark:bg-neutral-900/50 border-y border-amber-900/5 dark:border-neutral-800 relative overflow-hidden"
       aria-labelledby="testimonials-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -21,22 +21,22 @@ export function Testimonials() {
           viewport={{ once: true, margin: '-100px' }}
           className="text-center mb-16 lg:mb-20"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/30 text-brand-600 dark:text-brand-400 text-sm font-medium mb-4">
+          <span className="section-eyebrow inline-block px-4 py-1.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 mb-4">
             Client Partnerships
           </span>
           <h2
             id="testimonials-heading"
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white mb-6 tracking-tight"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white mb-5 tracking-tight"
           >
             What Our <span className="gradient-text">Clients Say</span>
           </h2>
-          <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-3xl mx-auto leading-relaxed">
-            Direct feedback from verified business leaders and clinic directors whose operations run on our solutions.
+          <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+            Direct feedback from business leaders and clinic directors whose daily operations run on our software.
           </p>
         </motion.div>
 
         {/* Testimonials Grid: 2x2 on tablet/desktop */}
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-10">
+        <div className="grid md:grid-cols-2 gap-7 lg:gap-9">
           {verifiedTestimonials.map((testimonial, index) => (
             <motion.article
               key={testimonial.id}
@@ -47,12 +47,28 @@ export function Testimonials() {
               className="h-full"
             >
               <Card
-                variant="outlined"
+                variant="elevated"
                 padding="lg"
-                className="h-full flex flex-col justify-between bg-neutral-50/50 dark:bg-neutral-900/60 hover:border-brand-500/40 hover:shadow-md transition-all duration-300 relative group p-8"
+                className="h-full flex flex-col justify-between bg-white dark:bg-neutral-950 border border-neutral-200/50 dark:border-neutral-800 shadow-premium hover:shadow-premium-hover transition-all duration-300 relative group p-8 sm:p-9"
               >
                 <div>
-                  <Quote className="h-10 w-10 text-brand-500/30 dark:text-brand-400/20 mb-5 group-hover:text-brand-500/50 transition-colors" aria-hidden="true" />
+                  <div className="flex items-center justify-between gap-3 mb-6">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                        <Quote className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <div className="flex items-center gap-0.5 text-amber-500" aria-label="5 out of 5 stars">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
+                        ))}
+                      </div>
+                    </div>
+                    {testimonial.metric && (
+                      <span className="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                        {testimonial.metric}
+                      </span>
+                    )}
+                  </div>
                   <blockquote className="text-base sm:text-lg text-neutral-700 dark:text-neutral-200 leading-relaxed font-normal mb-8">
                     &ldquo;{testimonial.content}&rdquo;
                   </blockquote>

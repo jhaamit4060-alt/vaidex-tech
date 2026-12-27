@@ -42,17 +42,17 @@ export const faqs: FAQItem[] = [
   },
   {
     id: 'faq-8',
-    question: 'How does your software development process work?',
-    answer: 'We follow a structured 5-phase engineering methodology: 01. Discovery & Requirements, 02. Strategy & Experience Design, 03. Development & Integration, 04. Testing & Deployment, and 05. Support & Growth with regular sprint reviews.',
+    question: 'Why build custom software or CRM with you instead of using Zoho, HubSpot, or WordPress templates?',
+    answer: 'Off-the-shelf CRMs charge recurring per-user fees that compound every year while forcing your staff into generic workflows. WordPress templates slow down and break under custom logic. With VaidexTech, we tailor the software 100% around your process, eliminate per-seat SaaS taxes forever, and hand over full source-code ownership.',
   },
   {
     id: 'faq-9',
-    question: 'How much does a custom software project cost?',
-    answer: 'Project investment varies depending on technical complexity, scope of features, database architecture, and integrations. We provide clear, itemized milestone-based proposals following our discovery discussion so there are no surprises.',
+    question: 'Who owns the source code, database, and intellectual property?',
+    answer: 'You do — 100%. Unlike SaaS vendors or agencies that hold code hostage behind retainers, you get Day-1 GitHub repository visibility, cloud database ownership, and full IP transfer upon milestone completion.',
   },
   {
     id: 'faq-10',
-    question: 'Do you provide post-launch maintenance and support?',
-    answer: 'Yes. We partner with clients long after launch, offering ongoing technical support, security patches, infrastructure monitoring, and continuous feature evolution as your business grows.',
+    question: 'How much does a project cost, and what post-launch warranty is included?',
+    answer: 'Rapid websites and storefronts typically start between ₹25k–₹75k (2–4 weeks), custom CRM & WhatsApp automation systems range from ₹75k–₹2.5L (4–8 weeks), and full-stack SaaS/AI platforms are scoped in transparent milestones. Every launch includes a 90-day bug-free warranty plus optional SLA support.',
   },
 ];

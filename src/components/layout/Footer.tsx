@@ -4,8 +4,6 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { footerNavigation } from '@/data/navigation';
 import { companyInfo } from '@/data/company';
-import { ArrowRight } from 'lucide-react';
-import { useState, useEffect } from 'react';
 
 const LinkedinIcon = () => (
   <svg className="h-5 w-5" width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -32,27 +30,26 @@ const MailIcon = () => (
 );
 
 export function Footer() {
-  const currentYear = 2025;
+  const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-neutral-50 dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-800" role="contentinfo">
+    <footer className="bg-[#0B1120] text-slate-300 border-t border-white/10" role="contentinfo">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 lg:gap-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 lg:gap-10">
           <div className="col-span-2 lg:col-span-2">
-            <Link href="/" className="flex items-center gap-2 text-xl font-bold text-neutral-900 dark:text-white mb-6" aria-label="TechVantage Solutions - Home">
-              <span className="relative flex h-8 w-8 items-center justify-center">
-                <svg className="h-8 w-8 text-brand-600" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <rect width="32" height="32" rx="8" fill="currentColor" opacity="0.1" />
+            <Link href="/" className="flex items-center gap-2.5 text-xl font-bold text-white mb-6" aria-label="VaidexTech - Home">
+              <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500/15 border border-brand-400/20">
+                <svg className="h-6 w-6 text-brand-400" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path d="M16 8L22 16L16 24" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                   <path d="M10 16H22" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
-              <span>TechVantage</span>
+              <span>VaidexTech</span>
             </Link>
-            <p className="text-neutral-600 dark:text-neutral-400 max-w-xs mb-6 leading-relaxed">
+            <p className="text-slate-400 text-sm max-w-xs mb-6 leading-relaxed">
               {companyInfo.description}
             </p>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
               {companyInfo.social.map(social => (
                 <a
                   key={social.platform}
@@ -60,9 +57,8 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
-                    'p-2 rounded-xl text-neutral-500 dark:text-neutral-400',
-                    'hover:text-brand-600 dark:hover:text-brand-400',
-                    'hover:bg-brand-50 dark:hover:bg-brand-950/30',
+                    'p-2.5 rounded-xl text-slate-400 bg-white/[0.04] border border-white/10',
+                    'hover:text-white hover:border-brand-400/50 hover:bg-brand-500/15',
                     'transition-all duration-200'
                   )}
                   aria-label={social.platform}
@@ -77,13 +73,13 @@ export function Footer() {
           </div>
 
           <nav aria-label="Company links">
-            <h3 className="text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider mb-4">Company</h3>
+            <h3 className="text-xs font-bold text-white uppercase tracking-[0.14em] mb-4">Company</h3>
             <ul className="space-y-3">
               {footerNavigation.company.map(item => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-neutral-600 dark:text-neutral-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                    className="text-sm text-slate-400 hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -93,13 +89,13 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Solutions links">
-            <h3 className="text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider mb-4">Solutions</h3>
+            <h3 className="text-xs font-bold text-white uppercase tracking-[0.14em] mb-4">Solutions</h3>
             <ul className="space-y-3">
               {footerNavigation.solutions.map(item => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-neutral-600 dark:text-neutral-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                    className="text-sm text-slate-400 hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -109,13 +105,13 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Products links">
-            <h3 className="text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider mb-4">Products</h3>
+            <h3 className="text-xs font-bold text-white uppercase tracking-[0.14em] mb-4">Products</h3>
             <ul className="space-y-3">
               {footerNavigation.products.map(item => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-neutral-600 dark:text-neutral-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                    className="text-sm text-slate-400 hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -125,13 +121,13 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Legal links">
-            <h3 className="text-sm font-semibold text-neutral-900 dark:text-white uppercase tracking-wider mb-4">Legal</h3>
+            <h3 className="text-xs font-bold text-white uppercase tracking-[0.14em] mb-4">Legal</h3>
             <ul className="space-y-3">
               {footerNavigation.legal.map(item => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-neutral-600 dark:text-neutral-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                    className="text-sm text-slate-400 hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -141,25 +137,25 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-neutral-200 dark:border-neutral-800">
+        <div className="mt-14 pt-8 border-t border-white/10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-neutral-500 dark:text-neutral-400">
+            <p className="text-sm text-slate-400">
               © {currentYear} {companyInfo.name}. All rights reserved.
             </p>
-            <div className="flex items-center gap-6 text-sm text-neutral-500 dark:text-neutral-400">
-              <span>Built with precision in India 🇮🇳</span>
-              <a
+            <div className="flex items-center gap-6 text-sm text-slate-400">
+              <span>Built with precision in India</span>
+              <Link
                 href="/privacy-policy"
-                className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                className="hover:text-white transition-colors"
               >
                 Privacy Policy
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/terms"
-                className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                className="hover:text-white transition-colors"
               >
                 Terms of Service
-              </a>
+              </Link>
             </div>
           </div>
         </div>

@@ -2,16 +2,16 @@ import { Metadata } from 'next';
 import { Hero } from '@/components/hero/Hero';
 import { TrustedBy } from '@/components/sections/TrustedBy';
 import { ServicesPreview } from '@/components/sections/ServicesPreview';
-import { AboutUsPreview } from '@/components/sections/AboutUsPreview';
-import { WhyChooseUs } from '@/components/sections/WhyChooseUs';
-import { CompanyStatistics } from '@/components/sections/CompanyStatistics';
-import { IndustriesWeServe } from '@/components/sections/IndustriesWeServe';
 import { FeaturedProjects } from '@/components/portfolio/FeaturedProjects';
+import { EngagementModels } from '@/components/sections/EngagementModels';
+import { SecurityAndSLA } from '@/components/sections/SecurityAndSLA';
+import { IndustriesWeServe } from '@/components/sections/IndustriesWeServe';
 import { HowWeWork } from '@/components/sections/HowWeWork';
 import { Testimonials } from '@/components/sections/Testimonials';
 import { FAQSection } from '@/components/sections/FAQSection';
 import { ContactSection } from '@/components/sections/ContactSection';
-import { generateMetadata, siteConfig } from '@/lib/seo';
+import { generateMetadata, siteConfig, generateFAQSchema } from '@/lib/seo';
+import { faqs } from '@/data/faq';
 
 export const metadata: Metadata = generateMetadata({
   title: siteConfig.tagline,
@@ -19,42 +19,46 @@ export const metadata: Metadata = generateMetadata({
 });
 
 export default function HomePage() {
+  const faqSchema = generateFAQSchema(faqs);
+
   return (
     <>
-      {/* 02. HERO */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
+      {/* 01. HERO */}
       <Hero />
 
-      {/* 03. TRUSTED BY — CLIENT LOGOS */}
+      {/* 02. TRUSTED BY — CLIENT LOGOS */}
       <TrustedBy />
 
-      {/* 04. OUR SERVICES */}
+      {/* 03. CORE DIVISIONS (visual cards) */}
       <ServicesPreview />
 
-      {/* 05. ABOUT US */}
-      <AboutUsPreview />
-
-      {/* 06. WHY CHOOSE US */}
-      <WhyChooseUs />
-
-      {/* 07. COMPANY STATISTICS — ANIMATED COUNTERS */}
-      <CompanyStatistics />
-
-      {/* 08. INDUSTRIES WE SERVE */}
-      <IndustriesWeServe />
-
-      {/* 09. PORTFOLIO */}
+      {/* 04. SELECTED WORK — LIVE PROJECTS */}
       <FeaturedProjects />
 
-      {/* 10. HOW WE WORK — ANIMATED PROCESS */}
+      {/* 05. ENGAGEMENT MODELS & PRICING TRACKS */}
+      <EngagementModels />
+
+      {/* 06. SECURITY, OWNERSHIP & SLA (dark contrast band) */}
+      <SecurityAndSLA />
+
+      {/* 07. INDUSTRIES WE SERVE (visual cards) */}
+      <IndustriesWeServe />
+
+      {/* 08. DELIVERY WORKFLOW */}
       <HowWeWork />
 
-      {/* 11. WHAT OUR CLIENTS SAY */}
+      {/* 09. CLIENT TESTIMONIALS (warm ivory band) */}
       <Testimonials />
 
-      {/* 12. FAQ */}
+      {/* 10. FAQ */}
       <FAQSection />
 
-      {/* 13. CONTACT FORM */}
+      {/* 11. PROJECT BRIEF / CONTACT */}
       <ContactSection />
     </>
   );

@@ -17,7 +17,8 @@ export function TrustedBy() {
 
   return (
     <section
-      className="py-16 lg:py-24 bg-white dark:bg-neutral-950 border-b border-neutral-200/80 dark:border-neutral-800"
+      id="trusted-by"
+      className="py-16 lg:py-24 bg-white dark:bg-neutral-950 border-b border-neutral-200/80 dark:border-neutral-800 scroll-mt-24"
       aria-labelledby="trusted-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

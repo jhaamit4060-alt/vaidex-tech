@@ -70,6 +70,7 @@ export interface Project {
   overview: string;
   challenge?: string;
   solution?: string;
+  impact?: string;
   technologies: string[];
   thumbnail: string;
   images: string[];
@@ -113,6 +114,7 @@ export interface Testimonial {
   role: string;
   company: string;
   content: string;
+  metric?: string;
   avatar?: string;
   featured: boolean;
 }
@@ -188,4 +190,23 @@ export interface IndustryOption {
 export interface ServiceOption {
   value: string;
   label: string;
+}
+
+export interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  coverImage: string;
+  category: string;
+  tags: string[];
+  author: string;
+  readingTime: string;
+  status: 'draft' | 'published';
+  featured: boolean;
+  seoTitle?: string;
+  seoDescription?: string;
+  createdAt: string;
+  updatedAt: string;
 }

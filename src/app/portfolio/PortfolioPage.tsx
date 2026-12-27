@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
-import { projects, featuredProjects, clientProjects, internalProducts } from '@/data/projects';
+import { projects, clientProjects, internalProducts } from '@/data/projects';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { ArrowRight, ExternalLink, Building2, FlaskConical, Filter, X } from 'lucide-react';
@@ -94,16 +94,15 @@ export function PortfolioPage() {
             {filteredProjects.map((project, index) => (
               <motion.article
                 key={project.id}
+                id={project.id}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="group"
+                className="group scroll-mt-28"
               >
                 <Link
-                  href={project.liveUrl || `/portfolio/${project.id}`}
-                  target={project.liveUrl ? '_blank' : undefined}
-                  rel={project.liveUrl ? 'noopener noreferrer' : undefined}
-                  className="block"
+                  href={`/portfolio/${project.id}`}
+                  className="block h-full"
                 >
                   <Card variant="interactive" padding="none" className="h-full overflow-hidden relative bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
                     <div className="relative aspect-[16/9] overflow-hidden bg-neutral-100 dark:bg-neutral-900">
@@ -176,6 +175,12 @@ export function PortfolioPage() {
                         {project.description}
                       </p>
 
+                      {project.impact && (
+                        <div className="px-3 py-2 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/60 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                          ✓ Outcome: {project.impact}
+                        </div>
+                      )}
+
                       <div className="flex flex-wrap gap-2 pt-2">
                         {project.technologies.slice(0, 5).map(tech => (
                           <span key={tech} className="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-xs text-neutral-600 dark:text-neutral-400">
@@ -240,10 +245,10 @@ export function PortfolioPage() {
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Button variant="outline" size="lg" asChild className="gap-2">
-                <a href="/industries">Browse by Industry</a>
+                <Link href="/industries">Browse by Industry</Link>
               </Button>
               <Button variant="ghost" size="lg" asChild className="gap-2">
-                <a href="/clients">View All Clients</a>
+                <Link href="/#trusted-by">View Client Network</Link>
               </Button>
             </div>
           </motion.div>

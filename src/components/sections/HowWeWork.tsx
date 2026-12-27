@@ -19,47 +19,47 @@ export const processStages: ProcessStage[] = [
   {
     id: 'discovery',
     step: '01',
-    title: 'DISCOVERY & REQUIREMENTS',
-    summary: 'Understand the client\'s business, objectives, challenges and requirements.',
-    description: 'We immerse ourselves into your business model, customer touchpoints, and technical constraints. Through interactive scoping sessions, we extract core functional requirements and define quantifiable success metrics before engineering begins.',
+    title: 'DISCOVERY & SCOPE',
+    summary: 'Map the workflow, bottlenecks, and exact deliverables before quoting.',
+    description: 'We walk through your current process, spreadsheets, and tools on a scoping call. You get a written spec covering what is in scope, what is out of scope, milestones, and fixed pricing.',
     icon: Search,
-    deliverables: ['Requirements Document', 'Technical Feasibility Audit', 'Scope & Milestone Schedule'],
+    deliverables: ['Written Scope Spec', 'Technical Feasibility Notes', 'Fixed Milestone Schedule'],
   },
   {
     id: 'strategy',
     step: '02',
-    title: 'STRATEGY & EXPERIENCE DESIGN',
-    summary: 'Prepare the technical strategy, solution architecture, UI/UX design and project roadmap.',
-    description: 'We translate operational requirements into elegant interactive designs and resilient system architecture. We prototype user journeys, structure relational databases, design API contracts, and establish technical guardrails.',
+    title: 'ARCHITECTURE & UI DESIGN',
+    summary: 'Lock down the database schema, API routes, and screen layouts.',
+    description: 'Before heavy coding starts, we design the core screens, relational schema, permissions model, and third-party API contracts so you can review and approve the structure early.',
     icon: Compass,
-    deliverables: ['Interactive UI/UX Prototypes', 'System & Database Architecture', 'API Contracts & Schema'],
+    deliverables: ['Clickable UI Layouts', 'Database Schema & ER Plan', 'API & Auth Contracts'],
   },
   {
     id: 'development',
     step: '03',
-    title: 'DEVELOPMENT & INTEGRATION',
-    summary: 'Develop the application, implement functionalities, integrate APIs and build business workflows.',
-    description: 'Our senior engineers build the product in structured sprints using modern frameworks (Next.js, TypeScript, secure microservices). We implement core business workflows, payment gateways, CRM integrations, and automated notifications.',
+    title: 'BUILD & INTEGRATIONS',
+    summary: 'Ship in weekly milestones with direct GitHub repo access.',
+    description: 'We build using Next.js, TypeScript, and PostgreSQL/MongoDB. Every sprint ends with a live preview link so you can test real flows — payments, WhatsApp alerts, invoicing, and dashboards — as they are built.',
     icon: Code2,
-    deliverables: ['Production-Grade Codebase', 'API & Third-Party Integrations', 'Sprint Demo Releases'],
+    deliverables: ['Day-1 Git Repository Access', 'Payment & API Integrations', 'Weekly Staging Previews'],
   },
   {
     id: 'testing',
     step: '04',
-    title: 'TESTING & DEPLOYMENT',
-    summary: 'Perform quality assurance, test functionality, optimize performance and deploy the application.',
-    description: 'Every interface and endpoint undergoes rigorous automated and manual QA — testing cross-browser compatibility, security hardening, mobile responsiveness, and Core Web Vitals optimization before zero-downtime production deployment.',
+    title: 'QA & PRODUCTION LAUNCH',
+    summary: 'Test edge cases, tighten security, and deploy without downtime.',
+    description: 'We verify mobile layouts, form validation, role permissions, error handling, and Core Web Vitals before pushing to production on your cloud account with SSL, backups, and monitoring enabled.',
     icon: ShieldCheck,
-    deliverables: ['End-to-End QA Report', 'Performance & Security Audit', 'Zero-Downtime Deployment'],
+    deliverables: ['QA & Edge-Case Checklist', 'Performance & Security Pass', 'Live Cloud Deployment'],
   },
   {
     id: 'growth',
     step: '05',
-    title: 'SUPPORT & GROWTH',
-    summary: 'Provide maintenance, improvements, technical support and ongoing optimization.',
-    description: 'Launch is just the starting point. We provide continuous monitoring, performance tuning, proactive security updates, and rapid feature iteration as your user base and business scale.',
+    title: 'HANDOFF & WARRANTY',
+    summary: 'Clean documentation, team walkthrough, and 90-day bug warranty.',
+    description: 'You receive full source code ownership, env setup docs, and a walkthrough for your staff. For 90 days after launch, bug fixes are covered at no extra charge.',
     icon: Rocket,
-    deliverables: ['SLA-Backed Technical Support', 'Performance Monitoring', 'Continuous Feature Roadmap'],
+    deliverables: ['Source Code & Setup Docs', '90-Day Bug-Fix Warranty', 'Optional Support Retainer'],
   },
 ];
 
@@ -102,17 +102,17 @@ export function HowWeWork() {
           viewport={{ once: true, margin: '-100px' }}
           className="text-center mb-16 lg:mb-20"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/30 text-brand-600 dark:text-brand-400 text-sm font-medium mb-4">
-            Development Process
+          <span className="section-eyebrow inline-block text-brand-600 dark:text-brand-400 mb-3">
+            Delivery Workflow
           </span>
           <h2
             id="process-heading"
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white mb-6 tracking-tight"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white mb-5 tracking-tight"
           >
-            Your Pathway to <span className="gradient-text">Digital Success</span>
+            How a Project Ships
           </h2>
-          <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-3xl mx-auto leading-relaxed">
-            From understanding your business needs to delivering scalable technology, we follow a clear and collaborative development process.
+          <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+            Clear milestones, weekly staging builds, and direct access to the engineers writing your code.
           </p>
         </motion.div>
 

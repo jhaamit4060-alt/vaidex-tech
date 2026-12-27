@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
-import { navigationItems, footerNavigation } from '@/data/navigation';
+import { navigationItems } from '@/data/navigation';
 import { useTheme } from './ThemeProvider';
 import {
   Menu,
@@ -14,7 +14,9 @@ import {
   Sun,
   Moon,
   ChevronDown,
+  Search,
 } from 'lucide-react';
+import { openCommandPalette } from '@/components/navigation/CommandPalette';
 
 export function Header() {
   const pathname = usePathname();
@@ -22,7 +24,7 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [openMobileSubmenu, setOpenMobileSubmenu] = useState<string | null>(null);
-  const [hoverTimeout, setHoverTimeout] = useState<NodeJS.Timeout | null>(null);
+  const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const { isDark, toggleTheme } = useTheme();
 
@@ -40,7 +42,9 @@ export function Header() {
       { label: 'AI-Powered Solutions', href: '/solutions#ai-solutions' },
     ],
     products: [
-      { label: 'Leadify CRM', href: '/products#leadify' },
+      { label: 'Leadify CRM', href: '/products#leadify-crm' },
+      { label: 'Kyra Billing & ERP', href: '/products#kyra-enterprises' },
+      { label: 'Mindora Wellness', href: '/products#mindora' },
       { label: 'Upcoming Products', href: '/products#upcoming' },
     ],
     industries: [
@@ -51,20 +55,24 @@ export function Header() {
       { label: 'Real Estate & Property', href: '/industries#real-estate' },
       { label: 'Professional Services', href: '/industries#professional-services' },
     ],
+    company: [
+      { label: 'About Us', href: '/about' },
+      { label: 'Engineering Blog', href: '/blog' },
+      { label: 'Contact & Consultation', href: '/contact' },
+    ],
   };
 
   const openDropdown = (key: string) => {
-    if (hoverTimeout) clearTimeout(hoverTimeout);
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
     setActiveDropdown(key);
   };
 
   const closeDropdown = () => {
-    setHoverTimeout(setTimeout(() => setActiveDropdown(null), 150));
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    hoverTimeoutRef.current = setTimeout(() => setActiveDropdown(null), 200);
   };
 
-  const cancelClose = () => {
-    if (hoverTimeout) clearTimeout(hoverTimeout);
-  };
+  const isDarkHeroUnscrolled = pathname === '/' && !isScrolled;
 
   return (
     <header
@@ -81,8 +89,11 @@ export function Header() {
           <div className="flex items-center gap-8 lg:gap-12">
             <Link
               href="/"
-              className="flex items-center gap-2 text-xl font-bold text-neutral-900 dark:text-white hover:opacity-80 transition-opacity"
-              aria-label="TechVantage Solutions - Home"
+              className={cn(
+                'flex items-center gap-2 text-xl font-bold hover:opacity-80 transition-opacity',
+                isDarkHeroUnscrolled ? 'text-white' : 'text-neutral-900 dark:text-white'
+              )}
+              aria-label="VaidexTech - Home"
             >
               <span className="relative flex h-8 w-8 items-center justify-center">
                 <svg
@@ -109,7 +120,7 @@ export function Header() {
                   />
                 </svg>
               </span>
-              <span className="hidden sm:block">TechVantage</span>
+              <span className="hidden sm:block">VaidexTech</span>
             </Link>
 
             <div className="hidden lg:flex items-center gap-1">
@@ -127,18 +138,18 @@ export function Header() {
                       onMouseLeave={closeDropdown}
                     >
                       <button
+                        type="button"
+                        onClick={() => setActiveDropdown(isActive ? null : dropdownKey)}
                         className={cn(
-                          'flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-xl transition-colors',
-                          'text-neutral-600 dark:text-neutral-300',
-                          'hover:text-neutral-900 dark:hover:text-white',
-                          'hover:bg-neutral-100 dark:hover:bg-neutral-800',
-                          isActive && 'text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/30'
+                          'flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-xl transition-colors whitespace-nowrap',
+                          isDarkHeroUnscrolled
+                            ? 'text-neutral-300 hover:text-white hover:bg-white/10'
+                            : 'text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800',
+                          isActive && (isDarkHeroUnscrolled ? 'text-brand-300 bg-white/10' : 'text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/30')
                         )}
                         aria-expanded={isActive}
                         aria-haspopup="true"
                         aria-controls={`${dropdownKey}-dropdown`}
-                        onMouseEnter={() => openDropdown(dropdownKey)}
-                        onMouseLeave={closeDropdown}
                       >
                         {item.label}
                         <ChevronDown className={cn('h-4 w-4 transition-transform', isActive && 'rotate-180')} />
@@ -149,26 +160,26 @@ export function Header() {
                           <motion.div
                             ref={dropdownRef}
                             id={`${dropdownKey}-dropdown`}
-                            initial={{ opacity: 0, y: -8, scaleY: 0.95 }}
-                            animate={{ opacity: 1, y: 0, scaleY: 1 }}
-                            exit={{ opacity: 0, y: -8, scaleY: 0.95 }}
-                            transition={{ duration: 0.2, ease: 'easeOut' }}
-                            className="absolute left-0 top-full mt-2 w-64 rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 shadow-xl py-2 z-50 ring-1 ring-neutral-200 dark:ring-neutral-800"
+                            initial={{ opacity: 0, y: -6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.16, ease: 'easeOut' }}
+                            className="absolute left-0 top-full pt-2 w-64 z-50"
                             role="menu"
-                            onMouseEnter={cancelClose}
-                            onMouseLeave={closeDropdown}
                           >
-                            {dropdownItems[dropdownKey].map(subItem => (
-                              <Link
-                                key={subItem.href}
-                                href={subItem.href}
-                                className="block px-4 py-2.5 text-sm font-medium text-neutral-700 dark:text-neutral-200 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/30 transition-colors"
-                                role="menuitem"
-                                onClick={() => setActiveDropdown(null)}
-                              >
-                                {subItem.label}
-                              </Link>
-                            ))}
+                            <div className="rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 shadow-xl py-2 ring-1 ring-neutral-200 dark:ring-neutral-800">
+                              {dropdownItems[dropdownKey].map(subItem => (
+                                <Link
+                                  key={subItem.href}
+                                  href={subItem.href}
+                                  className="block px-4 py-2.5 text-sm font-medium text-neutral-700 dark:text-neutral-200 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/30 transition-colors"
+                                  role="menuitem"
+                                  onClick={() => setActiveDropdown(null)}
+                                >
+                                  {subItem.label}
+                                </Link>
+                              ))}
+                            </div>
                           </motion.div>
                         )}
                       </AnimatePresence>
@@ -181,10 +192,10 @@ export function Header() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      'px-3 py-2 text-sm font-medium rounded-xl transition-colors',
-                      'text-neutral-600 dark:text-neutral-300',
-                      'hover:text-neutral-900 dark:hover:text-white',
-                      'hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                      'px-3 py-2 text-sm font-medium rounded-xl transition-colors whitespace-nowrap',
+                      isDarkHeroUnscrolled
+                        ? 'text-neutral-300 hover:text-white hover:bg-white/10'
+                        : 'text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800'
                     )}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
@@ -195,23 +206,48 @@ export function Header() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              onClick={openCommandPalette}
+              className={cn(
+                'hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors',
+                isDarkHeroUnscrolled
+                  ? 'border-white/15 bg-white/5 text-neutral-300 hover:text-white hover:bg-white/10'
+                  : 'border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+              )}
+              aria-label="Open quick search (Ctrl+K)"
+            >
+              <Search className="h-3.5 w-3.5" />
+              <span className="hidden xl:inline">Search</span>
+              <kbd className="px-1.5 py-0.5 text-[10px] rounded bg-black/5 dark:bg-white/10 font-mono">⌘K</kbd>
+            </button>
+
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-xl text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className={cn(
+                'p-2 rounded-xl transition-colors',
+                isDarkHeroUnscrolled
+                  ? 'text-neutral-300 hover:text-white hover:bg-white/10'
+                  : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+              )}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
 
             <div className="hidden lg:flex items-center gap-3">
-              <Button size="sm" asChild>
+              <Button size="sm" asChild className="whitespace-nowrap">
                 <Link href="/contact">Discuss Your Project</Link>
               </Button>
             </div>
 
             <button
-              className="lg:hidden p-2 rounded-xl text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className={cn(
+                'lg:hidden p-2 rounded-xl transition-colors',
+                isDarkHeroUnscrolled
+                  ? 'text-neutral-300 hover:text-white hover:bg-white/10'
+                  : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+              )}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"

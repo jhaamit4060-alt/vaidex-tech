@@ -1,3 +1,5 @@
+import { siteConfig } from '@/config/site';
+
 export interface CompanyContact {
   email: string;
   phone: string;
@@ -12,16 +14,16 @@ export interface CompanyContact {
 }
 
 export const companyContact: CompanyContact = {
-  email: 'hello@techvantage.io',
-  phone: '+91 80 1234 5678',
-  locationText: 'Remote-first, India-wide',
-  workingModel: 'Remote-first collaboration with meetings arranged by appointment.',
-  businessHours: 'Mon–Fri, 9AM–6PM IST',
+  email: siteConfig.email,
+  phone: siteConfig.phone,
+  locationText: siteConfig.location,
+  workingModel: siteConfig.workingModel,
+  businessHours: siteConfig.workingHours,
   socialLinks: [
-    { platform: 'LinkedIn', url: 'https://linkedin.com/company/techvantage', icon: 'linkedin' },
-    { platform: 'Twitter', url: 'https://twitter.com/techvantage', icon: 'twitter' },
-    { platform: 'GitHub', url: 'https://github.com/techvantage', icon: 'github' },
-    { platform: 'Email', url: 'mailto:hello@techvantage.io', icon: 'mail' },
+    { platform: 'LinkedIn', url: siteConfig.socialLinks.linkedin, icon: 'linkedin' },
+    { platform: 'Twitter', url: siteConfig.socialLinks.twitter, icon: 'twitter' },
+    { platform: 'GitHub', url: siteConfig.socialLinks.github, icon: 'github' },
+    { platform: 'Email', url: `mailto:${siteConfig.email}`, icon: 'mail' },
   ],
 };
 

@@ -51,7 +51,12 @@ export function FeaturedProducts() {
                   viewport={{ once: true, margin: '-100px' }}
                   transition={{ delay: index * 0.1 }}
                 >
-                  <Link href={product.websiteUrl} target="_blank" rel="noopener noreferrer" className="group">
+                  <Link
+                    href={product.websiteUrl}
+                    target={product.websiteUrl.startsWith('http') ? '_blank' : undefined}
+                    rel={product.websiteUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="group"
+                  >
                     <Card variant="interactive" padding="lg" className="h-full relative overflow-hidden">
                       <div className="absolute inset-0 bg-gradient-to-br from-brand-500/5 via-transparent to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true" />
 

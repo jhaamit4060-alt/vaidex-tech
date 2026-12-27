@@ -1,10 +1,11 @@
 import { Metadata } from 'next';
 import { LegalPage } from '@/app/legal/LegalPage';
 import { generateMetadata } from '@/lib/seo';
+import { siteConfig } from '@/config/site';
 
 export const metadata: Metadata = generateMetadata({
   title: 'Terms of Service',
-  description: 'TechVantage Solutions Terms of Service - Terms and conditions governing the use of our website and services.',
+  description: 'VaidexTech Terms of Service - Terms and conditions governing the use of our website and services.',
   canonical: '/terms',
   noIndex: true,
 });
@@ -18,11 +19,11 @@ export default function TermsLayout() {
       sections={[
         {
           heading: '1. Acceptance of Terms',
-          content: `By accessing or using the TechVantage Solutions website ("Site") or engaging our services ("Services"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the Site or Services.`
+          content: `By accessing or using the VaidexTech website ("Site") or engaging our services ("Services"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the Site or Services.`
         },
         {
           heading: '2. Services Description',
-          content: `TechVantage Solutions provides technology consulting, software development, business automation, and digital product services. The specific scope of services for each engagement is defined in a separate Service Agreement or Statement of Work ("SOW"). These Terms govern your use of the Site and general relationship; project-specific terms are in the SOW.`
+          content: `VaidexTech provides technology consulting, software development, business automation, and digital product services. The specific scope of services for each engagement is defined in a separate Service Agreement or Statement of Work ("SOW"). These Terms govern your use of the Site and general relationship; project-specific terms are in the SOW.`
         },
         {
           heading: '3. Client Responsibilities',
@@ -70,7 +71,7 @@ export default function TermsLayout() {
         },
         {
           heading: '14. Contact Information',
-          content: `TechVantage Solutions\nEmail: hello@techvantage.io\nAddress: Bangalore, Karnataka, India`
+          content: `${siteConfig.name}\nEmail: ${siteConfig.email}\nLocation: ${siteConfig.location}`
         },
       ]}
     />

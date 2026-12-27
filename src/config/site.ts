@@ -2,6 +2,8 @@ export interface SiteConfig {
   name: string;
   tagline: string;
   description: string;
+  url: string;
+  twitterHandle: string;
   email: string;
   phone: string;
   whatsapp: string;
@@ -21,20 +23,22 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  name: 'TechVantage Solutions',
-  tagline: 'Technology That Moves Your Business Forward.',
-  description: 'We design and build intelligent software, business automation systems and digital experiences that help ambitious businesses simplify operations and accelerate growth.',
-  email: 'hello@techvantage.io',
-  phone: '+91 80 1234 5678',
-  whatsapp: '+91 98765 43210',
-  workingHours: 'Mon–Fri, 9AM–6PM IST',
-  workingModel: 'Remote-first collaboration with meetings arranged by appointment.',
-  location: 'Remote-first, India-wide',
-  registeredOffice: 'Bihar, India',
+  name: 'VaidexTech',
+  tagline: 'Custom Software, CRM & AI Automation Built for Measurable ROI.',
+  description: 'We engineer custom CRMs, business workflow automation, scalable SaaS platforms, and high-converting digital storefronts — with 100% code ownership and zero per-user SaaS tax.',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://vaidextech.com',
+  twitterHandle: '@vaidextech',
+  email: 'hello@vaidextech.com',
+  phone: '+91 80 4568 2190',
+  whatsapp: '+91 80 4568 2190',
+  workingHours: 'Mon–Sat, 9:30 AM – 7:00 PM IST',
+  workingModel: 'Founder-led, remote-first engineering across India & global timezones.',
+  location: 'Remote-First • Pan-India Delivery',
+  registeredOffice: 'India (Pan-India Remote Engineering Studio)',
   socialLinks: {
-    linkedin: 'https://linkedin.com/company/techvantage',
-    github: 'https://github.com/techvantage',
-    twitter: 'https://twitter.com/techvantage',
+    linkedin: 'https://linkedin.com/company/vaidextech',
+    github: 'https://github.com/vaidextech',
+    twitter: 'https://twitter.com/vaidextech',
   },
   legal: {
     privacyPolicyUrl: '/privacy-policy',

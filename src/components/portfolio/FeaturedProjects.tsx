@@ -10,10 +10,10 @@ import { ExternalLink, ArrowRight, Building2, Sparkles } from 'lucide-react';
 
 // Curated featured projects for homepage - 4 projects representing different domains
 const HOMEPAGE_FEATURED_IDS = [
-  'dental-healthcare',           // Healthcare
-  'sri-ganesh-residency',        // Hospitality
-  'ambica-silver-house',         // E-commerce
-  'pinnacle-grid-nfc',           // NFC / Digital Identity Technology
+  'kyra-enterprises',            // GST Billing & Inventory ERP
+  'ambica-silver-house',         // B2C + B2B Wholesale E-commerce
+  'pinnacle-grid-nfc',           // NFC / Digital Identity SaaS
+  'sri-ganesh-residency',        // Hospitality Direct Booking
 ] as const;
 
 const featuredProjects = projects.filter(p => HOMEPAGE_FEATURED_IDS.includes(p.id as typeof HOMEPAGE_FEATURED_IDS[number]));
@@ -21,7 +21,7 @@ const featuredProjects = projects.filter(p => HOMEPAGE_FEATURED_IDS.includes(p.i
 export function FeaturedProjects() {
   return (
     <section
-      className="py-20 lg:py-32 bg-neutral-50/70 dark:bg-neutral-950 border-t border-neutral-200/80 dark:border-neutral-800 relative overflow-hidden"
+      className="py-20 lg:py-28 bg-[#F8FAFC] dark:bg-neutral-950 border-t border-neutral-200/60 dark:border-neutral-800 relative overflow-hidden"
       aria-labelledby="projects-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -31,22 +31,22 @@ export function FeaturedProjects() {
           viewport={{ once: true, margin: '-100px' }}
           className="text-center mb-16 lg:mb-20"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/30 text-brand-600 dark:text-brand-400 text-sm font-medium mb-4">
+          <span className="section-eyebrow inline-block px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-400 mb-4">
             Selected Work
           </span>
           <h2
             id="projects-heading"
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white mb-6 tracking-tight"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white mb-5 tracking-tight"
           >
             Projects That <span className="gradient-text">Matter</span>
           </h2>
-          <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-3xl mx-auto leading-relaxed">
-            Real software systems and digital experiences engineered for real businesses. Each project addresses specific operational requirements and delivers measurable results.
+          <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+            Real software systems and digital experiences engineered for real businesses — built for speed, reliability, and measurable ROI.
           </p>
         </motion.div>
 
         {/* Projects Grid - 2x2 on desktop, 2-col tablet, 1-col mobile */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-7 lg:gap-9">
           {featuredProjects.map((project, index) => {
             const hostDomain = project.liveUrl
               ? project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
@@ -59,7 +59,7 @@ export function FeaturedProjects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-100px' }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="group flex flex-col h-full rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 shadow-sm hover:shadow-xl hover:border-brand-500/40 dark:hover:border-brand-500/40 transition-all duration-500 overflow-hidden"
+                className="group flex flex-col h-full rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/50 dark:border-neutral-800 shadow-premium hover:shadow-premium-hover hover:-translate-y-1 transition-all duration-500 overflow-hidden"
               >
                 {/* Browser Mockup Header */}
                 <div className="bg-neutral-100 dark:bg-neutral-950 px-3.5 py-2.5 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
@@ -120,6 +120,13 @@ export function FeaturedProjects() {
                     <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-3">
                       {project.description}
                     </p>
+
+                    {project.impact && (
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/60 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                        <span>✓</span>
+                        <span>{project.impact}</span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Technologies tags */}
@@ -152,10 +159,10 @@ export function FeaturedProjects() {
                       )}
 
                       <Link
-                        href={`/portfolio#${project.id}`}
-                        className="text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors"
+                        href={`/portfolio/${project.id}`}
+                        className="text-xs font-medium text-neutral-600 dark:text-neutral-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
                       >
-                        Overview →
+                        Case Study →
                       </Link>
                     </div>
                   </div>

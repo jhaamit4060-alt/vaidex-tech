@@ -1,6 +1,12 @@
 import { Metadata } from 'next';
 import { SolutionsPage } from '@/app/solutions/SolutionsPage';
-import { generateMetadata } from '@/lib/seo';
+import {
+  generateMetadata,
+  siteConfig,
+  generateServicesCatalogSchema,
+  generateBreadcrumbSchema,
+} from '@/lib/seo';
+import { serviceDivisions } from '@/data/services';
 
 export const metadata: Metadata = generateMetadata({
   title: 'Solutions',
@@ -9,5 +15,21 @@ export const metadata: Metadata = generateMetadata({
 });
 
 export default function SolutionsLayout() {
-  return <SolutionsPage />;
+  const structuredData = [
+    generateServicesCatalogSchema(serviceDivisions),
+    generateBreadcrumbSchema([
+      { name: 'Home', url: siteConfig.url },
+      { name: 'Solutions', url: `${siteConfig.url}/solutions` },
+    ]),
+  ];
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <SolutionsPage />
+    </>
+  );
 }

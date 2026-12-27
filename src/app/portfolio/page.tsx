@@ -1,6 +1,11 @@
 import { Metadata } from 'next';
 import { PortfolioPage } from '@/app/portfolio/PortfolioPage';
-import { generateMetadata } from '@/lib/seo';
+import {
+  generateMetadata,
+  siteConfig,
+  generateCollectionPageSchema,
+  generateBreadcrumbSchema,
+} from '@/lib/seo';
 
 export const metadata: Metadata = generateMetadata({
   title: 'Portfolio',
@@ -9,5 +14,25 @@ export const metadata: Metadata = generateMetadata({
 });
 
 export default function PortfolioLayout() {
-  return <PortfolioPage />;
+  const structuredData = [
+    generateCollectionPageSchema({
+      name: `Portfolio — ${siteConfig.name}`,
+      description: 'Selected client case studies and live software deployments across healthcare, hospitality, education, e-commerce, and ERP.',
+      url: `${siteConfig.url}/portfolio`,
+    }),
+    generateBreadcrumbSchema([
+      { name: 'Home', url: siteConfig.url },
+      { name: 'Portfolio', url: `${siteConfig.url}/portfolio` },
+    ]),
+  ];
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <PortfolioPage />
+    </>
+  );
 }

@@ -1,16 +1,18 @@
 import type { Metadata } from 'next';
-import type { SEOData } from '@/types';
+import type { BlogPost, Industry, Product, SEOData, ServiceDivision } from '@/types';
+import { siteConfig as baseSiteConfig } from '@/config/site';
+import { companyInfo, teamMembers } from '@/data/company';
 
 export const siteConfig = {
-  name: 'TechVantage Solutions',
-  tagline: 'Technology That Moves Your Business Forward.',
-  description: 'We design and build intelligent software, business automation systems and digital experiences that help ambitious businesses simplify operations and accelerate growth.',
-  url: 'https://techvantage.io',
-  ogImage: '/images/og-default.jpg',
-  twitterHandle: '@techvantage',
-  email: 'hello@techvantage.io',
-  phone: '+91 80 1234 5678',
-  address: 'Bangalore, Karnataka, India',
+  name: baseSiteConfig.name,
+  tagline: baseSiteConfig.tagline,
+  description: baseSiteConfig.description,
+  url: baseSiteConfig.url,
+  ogImage: '/opengraph-image',
+  twitterHandle: baseSiteConfig.twitterHandle,
+  email: baseSiteConfig.email,
+  phone: baseSiteConfig.phone,
+  address: baseSiteConfig.location,
 };
 
 export function generateMetadata(seo: SEOData): Metadata {
@@ -19,7 +21,7 @@ export function generateMetadata(seo: SEOData): Metadata {
   const canonical = seo.canonical ? `${siteConfig.url}${seo.canonical}` : siteConfig.url;
   const ogTitle = seo.ogTitle || title;
   const ogDescription = seo.ogDescription || description;
-  const ogImage = seo.ogImage ? `${siteConfig.url}${seo.ogImage}` : siteConfig.ogImage;
+  const ogImage = seo.ogImage ? `${siteConfig.url}${seo.ogImage}` : `${siteConfig.url}${siteConfig.ogImage}`;
 
   return {
     metadataBase: new URL(siteConfig.url),
@@ -63,27 +65,51 @@ export function generateOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${siteConfig.url}/#organization`,
     name: siteConfig.name,
+    legalName: siteConfig.name,
+    slogan: siteConfig.tagline,
+    description: siteConfig.description,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/images/logo.svg`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteConfig.url}/icons/icon-512.svg`,
+      width: 512,
+      height: 512,
+    },
     sameAs: [
-      'https://linkedin.com/company/techvantage',
-      'https://twitter.com/techvantage',
-      'https://github.com/techvantage',
+      baseSiteConfig.socialLinks.linkedin,
+      baseSiteConfig.socialLinks.twitter,
+      baseSiteConfig.socialLinks.github,
     ],
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: siteConfig.phone,
-      contactType: 'customer service',
+      email: siteConfig.email,
+      contactType: 'sales',
       availableLanguage: ['English', 'Hindi'],
+      areaServed: ['IN', 'Worldwide'],
     },
-    email: siteConfig.email,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Bangalore',
-      addressRegion: 'Karnataka',
       addressCountry: 'IN',
+      addressRegion: 'India',
     },
+    email: siteConfig.email,
+    areaServed: [
+      { '@type': 'Country', name: 'India' },
+      { '@type': 'Place', name: 'Worldwide' },
+    ],
+    knowsAbout: [
+      'Custom CRM Development',
+      'Business Workflow Automation',
+      'SaaS Product Engineering',
+      'AI Agents and RAG Pipelines',
+      'WhatsApp Business Cloud API',
+      'GST Billing and Inventory ERP',
+      'Next.js and TypeScript Web Applications',
+      'E-commerce Storefronts',
+    ],
   };
 }
 
@@ -91,13 +117,19 @@ export function generateWebsiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${siteConfig.url}/#website`,
     name: siteConfig.name,
+    description: siteConfig.description,
     url: siteConfig.url,
+    inLanguage: 'en-IN',
+    publisher: {
+      '@id': `${siteConfig.url}/#organization`,
+    },
     potentialAction: {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: `${siteConfig.url}/search?q={search_term_string}`,
+        urlTemplate: `${siteConfig.url}/blog?q={search_term_string}`,
       },
       'query-input': 'required name=search_term_string',
     },
@@ -109,6 +141,7 @@ export function generateServiceSchema(service: {
   description: string;
   url: string;
   provider: string;
+  serviceType?: string;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -118,10 +151,182 @@ export function generateServiceSchema(service: {
     url: service.url,
     provider: {
       '@type': 'Organization',
+      '@id': `${siteConfig.url}/#organization`,
       name: service.provider,
     },
-    serviceType: 'Software Development',
-    areaServed: 'IN',
+    serviceType: service.serviceType || 'Custom Software Development',
+    areaServed: ['IN', 'Worldwide'],
+  };
+}
+
+export function generateServicesCatalogSchema(divisions: ServiceDivision[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'OfferCatalog',
+    name: `${siteConfig.name} — Software & AI Solutions`,
+    url: `${siteConfig.url}/solutions`,
+    provider: {
+      '@id': `${siteConfig.url}/#organization`,
+    },
+    itemListElement: divisions.flatMap(division =>
+      division.services.map(service => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: service.title,
+          description: service.shortDescription,
+          url: `${siteConfig.url}/solutions#${service.id}`,
+          category: division.title,
+          provider: {
+            '@id': `${siteConfig.url}/#organization`,
+          },
+        },
+      }))
+    ),
+  };
+}
+
+export function generateProductListSchema(productList: Product[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${siteConfig.name} Products`,
+    url: `${siteConfig.url}/products`,
+    itemListElement: productList.map((product, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'SoftwareApplication',
+        name: product.name,
+        description: product.description,
+        applicationCategory: product.category,
+        operatingSystem: 'Web Browser',
+        url: product.websiteUrl.startsWith('http')
+          ? product.websiteUrl
+          : `${siteConfig.url}${product.websiteUrl}`,
+        creator: {
+          '@id': `${siteConfig.url}/#organization`,
+        },
+      },
+    })),
+  };
+}
+
+export function generateIndustriesSchema(industryList: Industry[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Industries Served by ${siteConfig.name}`,
+    url: `${siteConfig.url}/industries`,
+    itemListElement: industryList.map((industry, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Service',
+        name: `${industry.name} Software & Automation`,
+        description: industry.description,
+        url: `${siteConfig.url}/industries#${industry.slug}`,
+        provider: {
+          '@id': `${siteConfig.url}/#organization`,
+        },
+      },
+    })),
+  };
+}
+
+export function generateAboutPageSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: `About ${siteConfig.name}`,
+    description: companyInfo.mission,
+    url: `${siteConfig.url}/about`,
+    mainEntity: {
+      '@id': `${siteConfig.url}/#organization`,
+    },
+    about: teamMembers.map(member => ({
+      '@type': 'Person',
+      name: member.name,
+      jobTitle: member.role,
+      description: member.bio,
+      worksFor: {
+        '@id': `${siteConfig.url}/#organization`,
+      },
+      ...(member.linkedin ? { sameAs: [member.linkedin] } : {}),
+    })),
+  };
+}
+
+export function generateContactPageSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: `Contact ${siteConfig.name}`,
+    description: `Start a custom software, CRM, or AI automation project with ${siteConfig.name}.`,
+    url: `${siteConfig.url}/contact`,
+    mainEntity: {
+      '@id': `${siteConfig.url}/#organization`,
+    },
+  };
+}
+
+export function generateCollectionPageSchema(params: {
+  name: string;
+  description: string;
+  url: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: params.name,
+    description: params.description,
+    url: params.url,
+    isPartOf: {
+      '@id': `${siteConfig.url}/#website`,
+    },
+  };
+}
+
+export function generateBlogPostSchema(post: BlogPost) {
+  const isTeamOrBrandAuthor =
+    !post.author ||
+    post.author.toLowerCase().includes('team') ||
+    post.author.toLowerCase().includes('vaidextech');
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.seoDescription || post.excerpt,
+    datePublished: post.createdAt,
+    dateModified: post.updatedAt,
+    articleSection: post.category,
+    keywords: post.tags.join(', '),
+    inLanguage: 'en-IN',
+    author: isTeamOrBrandAuthor
+      ? {
+          '@type': 'Person',
+          name: 'Principal Solutions Architect',
+          jobTitle: 'Founder & Lead Architect',
+          worksFor: {
+            '@id': `${siteConfig.url}/#organization`,
+          },
+          url: `${siteConfig.url}/about`,
+        }
+      : {
+          '@type': 'Person',
+          name: post.author,
+          worksFor: {
+            '@id': `${siteConfig.url}/#organization`,
+          },
+        },
+    publisher: {
+      '@id': `${siteConfig.url}/#organization`,
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${siteConfig.url}/blog/${post.slug}`,
+    },
   };
 }
 
@@ -157,7 +362,7 @@ export function generateProjectSchema(project: {
   name: string;
   description: string;
   url: string;
-  image: string;
+  image?: string;
   datePublished: string;
   author: string;
 }) {
@@ -167,10 +372,10 @@ export function generateProjectSchema(project: {
     name: project.name,
     description: project.description,
     url: project.url,
-    image: project.image,
+    ...(project.image ? { image: project.image } : {}),
     datePublished: project.datePublished,
-    author: {
-      '@type': 'Organization',
+    creator: {
+      '@id': `${siteConfig.url}/#organization`,
       name: project.author,
     },
   };

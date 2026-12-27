@@ -3,11 +3,10 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import { cn } from '@/lib/utils';
-import { products, liveProducts, upcomingProducts } from '@/data/products';
+import { liveProducts, upcomingProducts } from '@/data/products';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { ArrowRight, CheckCircle, Clock, ExternalLink, Star, Sparkles, Zap, Shield, Users, BarChart3 } from 'lucide-react';
+import { ArrowRight, CheckCircle, Clock, ExternalLink, Users, BarChart3 } from 'lucide-react';
 
 export function ProductsPage() {
   return (
@@ -56,10 +55,12 @@ export function ProductsPage() {
             {liveProducts.map((product, index) => (
               <motion.article
                 key={product.id}
+                id={product.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-100px' }}
                 transition={{ delay: index * 0.1 }}
+                className="scroll-mt-28"
               >
                 <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
                   <div className={index % 2 === 1 ? 'order-2' : ''}>
@@ -124,17 +125,26 @@ export function ProductsPage() {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-4 pt-4">
-                        <Button size="lg" asChild className="gap-2" style={{ background: product.accentGradient, borderColor: product.accentColor }}>
-                          <a href={product.websiteUrl} target="_blank" rel="noopener noreferrer">
-                            Explore Product
-                            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                          </a>
-                        </Button>
+                        {product.websiteUrl.startsWith('http') ? (
+                          <Button size="lg" asChild className="gap-2" style={{ background: product.accentGradient, borderColor: product.accentColor }}>
+                            <a href={product.websiteUrl} target="_blank" rel="noopener noreferrer">
+                              Explore Live Product
+                              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                            </a>
+                          </Button>
+                        ) : (
+                          <Button size="lg" asChild className="gap-2" style={{ background: product.accentGradient, borderColor: product.accentColor }}>
+                            <Link href={product.websiteUrl}>
+                              Request Live Demo
+                              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            </Link>
+                          </Button>
+                        )}
                         <Button variant="outline" size="lg" asChild className="gap-2" style={{ borderColor: product.accentColor, color: product.accentColor }}>
-                          <a href="/contact?service=custom-software">
+                          <Link href="/contact?service=custom-software">
                             Build Something Similar
                             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                          </a>
+                          </Link>
                         </Button>
                       </div>
                     </div>
@@ -159,15 +169,17 @@ export function ProductsPage() {
                             {product.category}
                           </span>
                         </div>
-                        <a
-                          href={product.websiteUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="p-3 rounded-xl bg-white/20 backdrop-blur text-white hover:bg-white/30 transition-colors"
-                          aria-label={`Visit ${product.name} live site`}
-                        >
-                          <ExternalLink className="h-5 w-5" aria-hidden="true" />
-                        </a>
+                        {product.websiteUrl.startsWith('http') && (
+                          <a
+                            href={product.websiteUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-3 rounded-xl bg-white/20 backdrop-blur text-white hover:bg-white/30 transition-colors"
+                            aria-label={`Visit ${product.name} live site`}
+                          >
+                            <ExternalLink className="h-5 w-5" aria-hidden="true" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>

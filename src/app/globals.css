@@ -136,6 +136,29 @@ body {
     outline: none;
     box-shadow: 0 0 0 2px #6366f1;
   }
+
+  .section-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .shadow-premium {
+    box-shadow: 0 10px 35px -12px rgb(15 23 42 / 0.08), 0 4px 12px -4px rgb(15 23 42 / 0.04);
+  }
+
+  .shadow-premium-hover {
+    box-shadow: 0 22px 48px -16px rgb(15 23 42 / 0.14), 0 8px 20px -8px rgb(79 70 229 / 0.08);
+  }
+
+  .dark .shadow-premium {
+    box-shadow: 0 12px 35px -12px rgb(0 0 0 / 0.45);
+  }
+
+  .dark .shadow-premium-hover {
+    box-shadow: 0 22px 48px -14px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(99 102 241 / 0.25);
+  }
 }
 
 /* Safeguard SVG icons from unconstrained sizing */

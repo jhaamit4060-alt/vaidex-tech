@@ -1,10 +1,11 @@
 import { Metadata } from 'next';
 import { LegalPage } from '@/app/legal/LegalPage';
 import { generateMetadata } from '@/lib/seo';
+import { siteConfig } from '@/config/site';
 
 export const metadata: Metadata = generateMetadata({
   title: 'Privacy Policy',
-  description: 'TechVantage Solutions Privacy Policy - How we collect, use, and protect your personal information.',
+  description: `${siteConfig.name} Privacy Policy - How we collect, use, and protect your personal information.`,
   canonical: '/privacy-policy',
   noIndex: true,
 });
@@ -13,12 +14,12 @@ export default function PrivacyPolicyLayout() {
   return (
     <LegalPage
       title="Privacy Policy"
-      lastUpdated="october 2, 2026"
+      lastUpdated="October 2, 2026"
       relatedLink={{ label: 'Terms of Service', href: '/terms' }}
       sections={[
         {
           heading: '1. Introduction',
-          content: `TechVantage Solutions ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services. Please read this policy carefully. If you do not agree with the terms of this policy, please do not access the site or use our services.`
+          content: `VaidexTech ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services. Please read this policy carefully. If you do not agree with the terms of this policy, please do not access the site or use our services.`
         },
         {
           heading: '2. Information We Collect',
@@ -46,7 +47,7 @@ export default function PrivacyPolicyLayout() {
         },
         {
           heading: '8. Your Rights',
-          content: `Depending on your jurisdiction, you may have the following rights:\n\n• Access your personal data\n• Rectify inaccurate data\n• Request erasure of your data\n• Restrict or object to processing\n• Data portability\n• Withdraw consent\n• Lodge a complaint with a supervisory authority\n\nTo exercise these rights, contact us at hello@techvantage.io.`
+          content: `Depending on your jurisdiction, you may have the following rights:\n\n• Access your personal data\n• Rectify inaccurate data\n• Request erasure of your data\n• Restrict or object to processing\n• Data portability\n• Withdraw consent\n• Lodge a complaint with a supervisory authority\n\nTo exercise these rights, contact us at hello@vaidextech.com.`
         },
         {
           heading: '9. International Transfers',
@@ -62,7 +63,7 @@ export default function PrivacyPolicyLayout() {
         },
         {
           heading: '12. Contact Us',
-          content: `If you have questions about this Privacy Policy or our data practices, contact us at:\n\nTechVantage Solutions\nEmail: hello@techvantage.io\nAddress: Bangalore, Karnataka, India`
+          content: `If you have questions about this Privacy Policy or our data practices, contact us at:\n\n${siteConfig.name}\nEmail: ${siteConfig.email}\nLocation: ${siteConfig.location}`
         },
       ]}
     />

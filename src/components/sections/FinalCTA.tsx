@@ -204,7 +204,7 @@ export function FinalCTA() {
               </div>
 
               <Button type="submit" size="xl" className="w-full gap-2" aria-label="Submit project enquiry">
-                Let&apos;s Build Something Meaningful
+                Send Project Brief
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Button>
 
@@ -223,8 +223,8 @@ export function FinalCTA() {
           className="mt-16 text-center"
         >
           <p className="text-neutral-500 mb-4">Prefer to start with email?</p>
-          <a href="mailto:hello@techvantage.io" className="inline-flex items-center gap-2 text-brand-300 hover:text-brand-200 font-medium">
-            hello@techvantage.io
+          <a href="mailto:hello@vaidextech.com" className="inline-flex items-center gap-2 text-brand-300 hover:text-brand-200 font-medium">
+            hello@vaidextech.com
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </motion.div>

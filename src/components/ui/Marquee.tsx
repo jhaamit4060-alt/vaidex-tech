@@ -44,7 +44,10 @@ export function Marquee({
 
   return (
     <div 
-      className={cn('relative overflow-hidden', className)} 
+      className={cn(
+        'relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]',
+        className
+      )} 
       aria-label="Client logos"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -71,33 +74,33 @@ export function Marquee({
         } as React.CSSProperties}
       >
         {duplicatedItems.map((item, index) => (
-          <div key={index} className="flex-shrink-0 px-8 md:px-12 py-6" role="listitem">
+          <div key={index} className="flex-shrink-0 px-3 sm:px-4 py-4" role="listitem">
             {item.website ? (
               <a
                 href={item.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center transition-opacity duration-300"
+                className="w-44 h-20 rounded-2xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 hover:border-brand-500/40 p-4 flex items-center justify-center transition-all duration-300 shadow-xs hover:shadow-md group"
                 aria-label={item.name}
               >
                 <Image
                   src={item.logo}
                   alt=""
-                  width={200}
-                  height={80}
-                  className="h-20 md:h-24 w-auto max-w-[280px] object-contain filter drop-shadow-md"
+                  width={150}
+                  height={56}
+                  className="max-h-11 w-auto max-w-[140px] object-contain transition-transform duration-300 group-hover:scale-105"
                   loading="eager"
                   priority
                 />
               </a>
             ) : (
-              <div className="flex items-center justify-center">
+              <div className="w-44 h-20 rounded-2xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 p-4 flex items-center justify-center">
                 <Image
                   src={item.logo}
                   alt={item.name}
-                  width={200}
-                  height={80}
-                  className="h-20 md:h-24 w-auto max-w-[280px] object-contain filter drop-shadow-md"
+                  width={150}
+                  height={56}
+                  className="max-h-11 w-auto max-w-[140px] object-contain"
                   loading="eager"
                   priority
                 />
@@ -130,7 +133,10 @@ export function VerticalMarquee({ items, className, speed = 30, paused = false }
 
   return (
     <div 
-      className={cn('relative overflow-hidden', className)} 
+      className={cn(
+        'relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]',
+        className
+      )} 
       aria-label="Client logos"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}

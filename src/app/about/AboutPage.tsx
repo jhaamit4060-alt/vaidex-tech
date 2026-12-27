@@ -1,6 +1,7 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -70,40 +71,96 @@ const techLogos: Record<string, React.ReactNode> = {
 
 const techCategories = [
   {
-    title: 'Frontend Development',
-    items: ['Next.js 14+', 'React 18', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'React Three Fiber', 'Storybook'],
+    id: 'frontend',
+    title: 'Frontend & Interfaces',
+    shortLabel: 'Frontend',
+    description: 'Sub-second, accessible web apps and interactive dashboards engineered for conversion and speed.',
+    accentIcon: 'from-indigo-500 to-blue-600',
+    accentText: 'text-indigo-300',
+    accentBorder: 'hover:border-indigo-400/40',
+    chipHover: 'hover:border-indigo-400/50 hover:bg-indigo-500/15 hover:text-white',
+    items: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'React Three Fiber'],
   },
   {
-    title: 'Backend Development',
-    items: ['Node.js', 'PostgreSQL', 'Prisma ORM', 'tRPC', 'GraphQL', 'REST APIs', 'Redis', 'RabbitMQ'],
+    id: 'backend',
+    title: 'Backend & APIs',
+    shortLabel: 'Backend',
+    description: 'Type-safe server architectures, real-time webhooks, and resilient integrations built to scale cleanly.',
+    accentIcon: 'from-emerald-500 to-teal-600',
+    accentText: 'text-emerald-300',
+    accentBorder: 'hover:border-emerald-400/40',
+    chipHover: 'hover:border-emerald-400/50 hover:bg-emerald-500/15 hover:text-white',
+    items: ['Node.js', 'Prisma ORM', 'tRPC', 'REST APIs', 'GraphQL', 'RabbitMQ'],
   },
   {
-    title: 'Database & Cloud',
-    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'ClickHouse', 'Vector DBs', 'Vercel', 'AWS', 'Docker', 'Kubernetes'],
+    id: 'data-cloud',
+    title: 'Databases & Cloud',
+    shortLabel: 'Data & Cloud',
+    description: 'Multi-tenant relational, document, and vector storage deployed on modern global edge infrastructure.',
+    accentIcon: 'from-sky-500 to-cyan-600',
+    accentText: 'text-sky-300',
+    accentBorder: 'hover:border-sky-400/40',
+    chipHover: 'hover:border-sky-400/50 hover:bg-sky-500/15 hover:text-white',
+    items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Vector DBs', 'AWS', 'Vercel'],
   },
   {
+    id: 'ai',
     title: 'AI & Automation',
-    items: ['OpenAI API', 'Anthropic Claude', 'LangChain', 'LangGraph', 'RAG Pipelines', 'Fine-tuning', 'Embeddings'],
+    shortLabel: 'AI & Agents',
+    description: 'Production RAG systems, autonomous multi-step agents, and document parsing with human-in-the-loop safety.',
+    accentIcon: 'from-purple-500 to-violet-600',
+    accentText: 'text-purple-300',
+    accentBorder: 'hover:border-purple-400/40',
+    chipHover: 'hover:border-purple-400/50 hover:bg-purple-500/15 hover:text-white',
+    items: ['OpenAI API', 'Anthropic Claude', 'LangChain', 'LangGraph', 'RAG Pipelines', 'Embeddings'],
   },
   {
-    title: 'Tools & Integrations',
-    items: ['GitHub Actions', 'Vercel', 'Docker', 'Kubernetes', 'Prometheus', 'Grafana', 'Sentry', 'Git', 'Cloudflare'],
+    id: 'devops',
+    title: 'DevOps & Observability',
+    shortLabel: 'DevOps',
+    description: 'Automated CI/CD pipelines, containerization, uptime monitoring, and security hardening from day one.',
+    accentIcon: 'from-amber-500 to-orange-600',
+    accentText: 'text-amber-300',
+    accentBorder: 'hover:border-amber-400/40',
+    chipHover: 'hover:border-amber-400/50 hover:bg-amber-500/15 hover:text-white',
+    items: ['Docker', 'Kubernetes', 'GitHub Actions', 'Cloudflare', 'Sentry', 'Prometheus', 'Grafana'],
   },
+];
+
+const stackPrinciples = [
+  { label: 'End-to-End Type Safety', detail: 'TypeScript + Prisma + Zod' },
+  { label: 'Zero Vendor Lock-In', detail: 'Deploy on your AWS / Vercel' },
+  { label: 'Automated CI/CD', detail: 'Preview builds on every PR' },
+  { label: '100% Ownable Code', detail: 'Clean Git handoff & docs' },
 ];
 
 // Curated featured projects for About page - 6 projects representing different domains
 const ABOUT_FEATURED_IDS = [
-  'dental-healthcare',           // Healthcare
-  'sri-ganesh-residency',        // Hospitality
-  'ambica-silver-house',         // E-commerce
+  'kyra-enterprises',            // GST Billing & Inventory ERP
+  'ambica-silver-house',         // E-commerce & Wholesale
   'pinnacle-grid-nfc',           // NFC / Digital Identity Technology
   'pinnacle-grid-connect',       // Digital Identity / SaaS Platform
   'pinnaclegrid-academy',        // Education Technology
+  'sri-ganesh-residency',        // Hospitality
 ] as const;
 
 const featuredProjects = portfolioProjects.filter(p => ABOUT_FEATURED_IDS.includes(p.id as typeof ABOUT_FEATURED_IDS[number]));
 
+const techIconById: Record<string, typeof Code> = {
+  frontend: LayoutDashboard,
+  backend: Server,
+  'data-cloud': Database,
+  ai: BrainCircuit,
+  devops: GitBranch,
+};
+
 export function AboutPage() {
+  const [activeTech, setActiveTech] = useState<string>('all');
+  const visibleTechCategories =
+    activeTech === 'all'
+      ? techCategories
+      : techCategories.filter((c) => c.id === activeTech);
+
   return (
     <>
       {/* Hero — Our Story */}
@@ -352,62 +409,171 @@ export function AboutPage() {
 
       <DevelopmentTimeline />
 
-      {/* Technology Expertise — Major Redesign */}
-      <section className="py-16 lg:py-24 bg-neutral-50 dark:bg-neutral-950" aria-labelledby="tech-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Technology Expertise — Interactive Engineering Stack */}
+      <section
+        className="relative py-20 lg:py-28 bg-[#0B1120] text-white overflow-hidden"
+        aria-labelledby="tech-heading"
+      >
+        {/* Subtle architectural grid & ambient glow */}
+        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+          <div
+            className="absolute inset-0 opacity-[0.04]"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, #94a3b8 1px, transparent 1px), linear-gradient(to bottom, #94a3b8 1px, transparent 1px)',
+              backgroundSize: '48px 48px',
+            }}
+          />
+          <div className="absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-brand-600/20 blur-[120px]" />
+          <div className="absolute bottom-0 right-1/4 w-[420px] h-[420px] rounded-full bg-emerald-500/10 blur-[110px]" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
-            className="text-center mb-12 lg:mb-16"
+            className="text-center max-w-3xl mx-auto mb-12"
           >
-            <h2 id="tech-heading" className="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-white mb-4 flex items-center gap-4 justify-center">
+            <span className="section-eyebrow inline-block text-brand-300 mb-3">
+              Engineering Stack
+            </span>
+            <h2
+              id="tech-heading"
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-4"
+            >
               Technology Expertise
-              <span className="h-1 w-24 bg-brand-600 rounded-full" />
             </h2>
-            <p className="text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
-              We choose the right tools for the job — not the trend of the moment. Our stack is battle-tested and production-proven.
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+              We pick tools we have shipped in production and can maintain cleanly — not whatever framework is trending this week.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 lg:gap-6">
-            {techCategories.map((category, index) => {
-              const IconComponent = techCategoryIcons[category.title as keyof typeof techCategoryIcons] || Code;
-              return (
-                <motion.article
-                  key={category.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-100px' }}
-                  transition={{ delay: 0.1 + index * 0.06 }}
-                >
-                  <Card variant="outlined" padding="lg" className="h-full group bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 hover:border-brand-300/50 dark:hover:border-brand-700/50 transition-all duration-300">
-                    <div className="flex items-center gap-3 mb-5">
-                      <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)' }}>
-                        <IconComponent className="h-5 w-5 text-white" aria-hidden="true" />
+          {/* Interactive Layer Filter Tabs */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+            <button
+              type="button"
+              onClick={() => setActiveTech('all')}
+              className={cn(
+                'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all',
+                activeTech === 'all'
+                  ? 'bg-brand-600 text-white shadow-md shadow-brand-600/25'
+                  : 'bg-white/[0.05] text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white'
+              )}
+            >
+              All Layers
+            </button>
+            {techCategories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setActiveTech(cat.id)}
+                className={cn(
+                  'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all',
+                  activeTech === cat.id
+                    ? 'bg-brand-600 text-white shadow-md shadow-brand-600/25'
+                    : 'bg-white/[0.05] text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white'
+                )}
+              >
+                {cat.shortLabel}
+              </button>
+            ))}
+          </div>
+
+          {/* Spacious Bento Grid */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTech}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25 }}
+              className={cn(
+                'grid gap-5 lg:gap-6',
+                activeTech === 'all'
+                  ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-6'
+                  : 'grid-cols-1 max-w-3xl mx-auto'
+              )}
+            >
+              {visibleTechCategories.map((category, index) => {
+                const IconComponent = techIconById[category.id] || Code;
+                // First 2 cards span 3 cols (50/50 row), last 3 cards span 2 cols (33/33/33 row)
+                const colSpan =
+                  activeTech === 'all'
+                    ? index < 2
+                      ? 'lg:col-span-3'
+                      : 'lg:col-span-2'
+                    : '';
+
+                return (
+                  <article
+                    key={category.id}
+                    className={cn(
+                      'group rounded-2xl p-6 sm:p-7 bg-white/[0.04] backdrop-blur-sm border border-white/10 transition-all duration-300 hover:bg-white/[0.06] flex flex-col justify-between gap-6',
+                      category.accentBorder,
+                      colSpan
+                    )}
+                  >
+                    <div className="space-y-4">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-3.5">
+                          <div
+                            className={cn(
+                              'w-11 h-11 rounded-xl bg-gradient-to-br flex items-center justify-center text-white shadow-md shrink-0',
+                              category.accentIcon
+                            )}
+                          >
+                            <IconComponent className="h-5 w-5" aria-hidden="true" />
+                          </div>
+                          <div>
+                            <h3 className="text-lg font-bold text-white tracking-tight leading-snug">
+                              {category.title}
+                            </h3>
+                            <p className={cn('text-xs font-mono', category.accentText)}>
+                              {category.items.length} core technologies
+                            </p>
+                          </div>
+                        </div>
                       </div>
-                      <h3 className="font-semibold text-neutral-900 dark:text-white text-base">{category.title}</h3>
+
+                      <p className="text-sm text-slate-300/90 leading-relaxed">
+                        {category.description}
+                      </p>
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                      {category.items.map(tech => (
+
+                    <div className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
+                      {category.items.map((tech) => (
                         <span
                           key={tech}
-                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 group-hover:scale-105"
-                          style={{
-                            background: '#4f46e510',
-                            color: '#4f46e5',
-                            border: '1px solid #4f46e530',
-                          }}
+                          className={cn(
+                            'inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-200 bg-white/[0.05] border border-white/10 transition-all duration-200',
+                            category.chipHover
+                          )}
                         >
-                          {techLogos[tech] || <Code className="h-4 w-4" />}
-                          {tech}
+                          <span className={category.accentText}>
+                            {techLogos[tech] || <Code className="h-3.5 w-3.5" />}
+                          </span>
+                          <span>{tech}</span>
                         </span>
                       ))}
                     </div>
-                  </Card>
-                </motion.article>
-              );
-            })}
+                  </article>
+                );
+              })}
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Bottom Engineering Principles Strip */}
+          <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {stackPrinciples.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3.5 flex flex-col gap-0.5"
+              >
+                <span className="text-sm font-semibold text-white">{item.label}</span>
+                <span className="text-xs text-slate-400">{item.detail}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>

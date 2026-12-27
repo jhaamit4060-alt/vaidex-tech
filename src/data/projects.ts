@@ -2,6 +2,26 @@ import type { Project } from '@/types';
 
 export const projects: Project[] = [
   {
+    id: 'kyra-enterprises',
+    title: 'Kyra Enterprises — GST Billing & Inventory ERP',
+    category: 'Enterprise ERP / GST Billing & Inventory',
+    description: 'A commercial-grade, GST-compliant billing terminal, real-time stock movement ledger, and receivables ERP built for electronics goods wholesale & retail.',
+    overview: 'Engineered specifically for Kyra Enterprises (Electronics Goods), this full-stack ERP streamlines high-volume B2B and retail billing, HSN-based tax compliance, inventory tracking, supplier purchases, and financial reporting in one unified web system.',
+    challenge: 'Managing electronics SKUs, HSN tax slabs, intra-state (CGST+SGST) vs inter-state (IGST) invoicing, partial customer payments, and accurate stock balances without billing out-of-stock items or losing audit visibility.',
+    solution: 'Built a precision GST billing & inventory ERP featuring automatic GSTIN state detection, real-time stock validation, vector PDF invoice generation with UPI QR codes, multi-mode payment ledgers, gross P&L + GST liability reports, role-based access (Admin, Manager, Billing Staff), and tamper-evident audit logs.',
+    impact: 'Dual-Mode GST Engine + Live Stock & Receivables Ledger',
+    technologies: ['Next.js 15', 'React 19', 'TypeScript', 'MongoDB Atlas', 'Mongoose', 'Tailwind CSS', 'Jose JWT', 'jsPDF', 'Recharts'],
+    thumbnail: '/images/kyra-enterprises-erp.jpg',
+    images: [
+      '/images/kyra-enterprises-erp.jpg',
+    ],
+    isClientProject: true,
+    clientName: 'Kyra Enterprises',
+    liveUrl: 'https://kyra-enterprises.vercel.app/login',
+    featured: true,
+    year: '2026',
+  },
+  {
     id: 'education-arena',
     title: 'Education Arena',
     category: 'Education / Learning Platform',
@@ -9,6 +29,7 @@ export const projects: Project[] = [
     overview: 'Education Arena is an online learning platform designed to provide students with access to quality educational content, interactive assessments, and personalized learning paths. The platform serves as a digital classroom for coaching institutes and individual educators.',
     challenge: 'Building a scalable learning management system that can handle concurrent users, provide real-time progress tracking, and deliver a seamless learning experience across devices.',
     solution: 'Developed a full-featured ed-tech platform with course management, video lectures, quiz engine, doubt resolution system, performance analytics, and mobile-responsive design. Integrated payment gateway for course purchases and subscription management.',
+    impact: 'Unified LMS, Quizzes & Subscription Billing',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Prisma', 'Render', 'AWS S3'],
     thumbnail: '/images/Software Developement.png',
     images: [
@@ -28,6 +49,7 @@ export const projects: Project[] = [
     overview: 'The dental healthcare website was designed to establish a professional online presence for a dental practice. The project focused on creating a trustworthy, informative, and accessible website that showcases dental services, introduces the dental team, and makes it easy for potential patients to book appointments or contact the clinic.',
     challenge: 'The client needed a modern, professional website that would build trust with potential patients, clearly communicate the range of dental services offered, and provide an easy way for visitors to book appointments or make enquiries. The previous website was outdated, not mobile-friendly, and did not reflect the quality of care provided.',
     solution: 'We built a responsive, accessible website with a clean, professional design that emphasizes trust and expertise. The site includes detailed service pages, team profiles, patient testimonials, an online booking enquiry system, and educational content about dental health. The website is optimized for search engines and loads quickly on all devices.',
+    impact: 'Direct Patient Appointment Funnel & Local SEO',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
     thumbnail: '/images/DENTAL CLINIC.png',
     images: [
@@ -47,6 +69,7 @@ export const projects: Project[] = [
     overview: "KAS's Laddoo is an e-commerce platform for a traditional Indian sweets brand. The project involved building a complete online store experience that showcases their range of laddoos and sweets, handles online orders, and provides a smooth checkout experience for customers across India.",
     challenge: 'The client wanted to take their traditional sweets business online with a brand-appropriate e-commerce experience. They needed product showcases, secure online payments, order management, and delivery coordination — all while maintaining the authentic, premium feel of their brand.',
     solution: 'We developed a full-featured e-commerce platform with a visually rich product catalog, secure payment gateway integration (Razorpay), order tracking, inventory management, and automated order confirmation via WhatsApp and email. The design reflects the premium, traditional nature of the brand while providing a modern shopping experience.',
+    impact: 'Razorpay Checkout + Automated WhatsApp Orders',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Razorpay', 'Vercel', 'PostgreSQL'],
     thumbnail: "/images/KAS'S LADDOO.png",
     images: [
@@ -102,12 +125,13 @@ export const projects: Project[] = [
     overview: 'Sri Ganesh Residency is a hotel property that needed a professional website to showcase their rooms, amenities, location advantages, and facilitate direct booking enquiries. The website serves both business and leisure travelers.',
     challenge: 'The hotel needed a website that looks premium, loads fast, showcases rooms and amenities effectively, and makes it easy for visitors to enquire about availability and rates. The previous site was outdated and not mobile-responsive.',
     solution: 'We created a visually rich, mobile-first hotel website with room galleries, virtual tours, amenities showcase, location map, seasonal offers, and a prominent booking enquiry form integrated with their property management system. The site is optimized for local SEO and direct bookings.',
+    impact: 'Commission-Free Direct Room Booking Engine',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
     thumbnail: '/images/Sri Ganesh Residency Hotel Mockup.png',
     images: [
       '/images/Sri Ganesh Residency Hotel Mockup.png',
     ],
-    liveUrl: 'https://sri-ganesh-residency.com/',
+    liveUrl: 'https://sriganeshresidency.com/',
     isClientProject: true,
     clientName: 'Sri Ganesh Residency',
     featured: true,
@@ -160,6 +184,7 @@ export const projects: Project[] = [
     overview: 'Pinnacle Grid NFC Platform is a comprehensive NFC networking solution that bridges physical NFC cards with digital interactions. The platform enables hardware provisioning, dynamic destination management, and detailed interaction analytics for professional networking.',
     challenge: 'Creating an enterprise-grade NFC platform that manages physical card provisioning, dynamic URL routing, real-time analytics, and seamless digital interactions across devices.',
     solution: 'Built a full-stack NFC management platform with card provisioning workflows, dynamic destination configuration, interaction tracking, analytics dashboards, and API integrations for third-party systems.',
+    impact: 'Hardware Provisioning + Live Tap Analytics',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Prisma', 'Vercel', 'Web NFC API'],
     thumbnail: '/images/Isometric AI Automation Workflow.png',
     images: [
@@ -198,6 +223,7 @@ export const projects: Project[] = [
     overview: 'Ambica Silver House is a premium e-commerce platform for a renowned silver jewellery business in Kakinada, Andhra Pradesh. The digital storefront showcases their extensive collection of 92.5 sterling silver jewellery, handcrafted silver articles, pooja items, and curated collections. The platform features dedicated wholesale enquiry and quotation functionality, corporate gifting presentations, and a responsive website experience across all devices.',
     challenge: 'Building a premium e-commerce platform that elegantly showcases 92.5 sterling silver jewellery and handcrafted silver articles while providing sophisticated wholesale enquiry workflows for B2B clients and an engaging retail experience for individual customers.',
     solution: 'Developed a visually rich e-commerce platform with premium product galleries, category-based navigation for jewellery collections, wholesale enquiry forms with dynamic quotation generation, corporate gifting catalogues, and a responsive design that maintains brand elegance across all device sizes.',
+    impact: 'B2C Retail + B2B Wholesale Quotation Workflow',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Prisma', 'Vercel'],
     thumbnail: '/images/ambica-silver-house.png',
     images: [
@@ -224,7 +250,7 @@ export const projects: Project[] = [
       '/images/kgb hotels.png',
       '/images/3D E-Commerce Shopping Experience.png',
     ],
-    liveUrl: 'https://www.kgbhotels.com/',
+    liveUrl: 'https://kgbhotels.com/',
     isClientProject: true,
     clientName: 'KGB Hotels',
     featured: true,

@@ -1,4 +1,4 @@
-# TechVantage Solutions Website
+# VaidexTech Website
 
 A premium, production-ready technology company website built with Next.js 15, React 19, TypeScript, and Tailwind CSS.
 
@@ -169,4 +169,4 @@ MIT License - see LICENSE file for details.
 
 ## Contact
 
-For questions about this project, contact hello@techvantage.io
+For questions about this project, contact hello@vaidextech.com

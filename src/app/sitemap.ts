@@ -1,7 +1,9 @@
 import { MetadataRoute } from 'next';
 import { siteConfig } from '@/lib/seo';
+import { projects } from '@/data/projects';
+import { getPublishedPosts } from '@/lib/blog';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url;
 
   const staticPages = [
@@ -9,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/solutions',
     '/products',
     '/portfolio',
+    '/blog',
     '/industries',
     '/about',
     '/contact',
@@ -21,31 +24,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === '' ? 1 : 0.8,
   }));
 
-  const solutionPages = [
-    '/solutions#business-automation',
-    '/solutions#custom-software',
-    '/solutions#website-ecommerce',
-    '/solutions#ai-solutions',
-  ].map(path => ({
-    url: `${baseUrl}${path}`,
+  const caseStudyPages = projects.map(project => ({
+    url: `${baseUrl}/portfolio/${project.id}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,
-    priority: 0.7,
+    priority: 0.75,
   }));
 
-  const industryPages = [
-    '/industries#healthcare',
-    '/industries#hospitality',
-    '/industries#education',
-    '/industries#retail-ecommerce',
-    '/industries#real-estate',
-    '/industries#professional-services',
-  ].map(path => ({
-    url: `${baseUrl}${path}`,
-    lastModified: new Date(),
+  const publishedPosts = await getPublishedPosts();
+  const blogPages = publishedPosts.map(post => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.updatedAt),
     changeFrequency: 'monthly' as const,
-    priority: 0.7,
+    priority: 0.75,
   }));
 
-  return [...staticPages, ...solutionPages, ...industryPages];
+  return [...staticPages, ...caseStudyPages, ...blogPages];
 }

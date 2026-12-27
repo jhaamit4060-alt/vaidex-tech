@@ -1,6 +1,12 @@
 import { Metadata } from 'next';
 import { ProductsPage } from '@/app/products/ProductsPage';
-import { generateMetadata } from '@/lib/seo';
+import {
+  generateMetadata,
+  siteConfig,
+  generateProductListSchema,
+  generateBreadcrumbSchema,
+} from '@/lib/seo';
+import { products } from '@/data/products';
 
 export const metadata: Metadata = generateMetadata({
   title: 'Products',
@@ -9,5 +15,21 @@ export const metadata: Metadata = generateMetadata({
 });
 
 export default function ProductsLayout() {
-  return <ProductsPage />;
+  const structuredData = [
+    generateProductListSchema(products),
+    generateBreadcrumbSchema([
+      { name: 'Home', url: siteConfig.url },
+      { name: 'Products', url: `${siteConfig.url}/products` },
+    ]),
+  ];
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <ProductsPage />
+    </>
+  );
 }

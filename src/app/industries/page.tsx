@@ -1,6 +1,12 @@
 import { Metadata } from 'next';
 import { IndustriesPage } from '@/app/industries/IndustriesPage';
-import { generateMetadata } from '@/lib/seo';
+import {
+  generateMetadata,
+  siteConfig,
+  generateIndustriesSchema,
+  generateBreadcrumbSchema,
+} from '@/lib/seo';
+import { industries } from '@/data/industries';
 
 export const metadata: Metadata = generateMetadata({
   title: 'Industries',
@@ -9,5 +15,21 @@ export const metadata: Metadata = generateMetadata({
 });
 
 export default function IndustriesLayout() {
-  return <IndustriesPage />;
+  const structuredData = [
+    generateIndustriesSchema(industries),
+    generateBreadcrumbSchema([
+      { name: 'Home', url: siteConfig.url },
+      { name: 'Industries', url: `${siteConfig.url}/industries` },
+    ]),
+  ];
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <IndustriesPage />
+    </>
+  );
 }
