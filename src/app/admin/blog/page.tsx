@@ -44,7 +44,7 @@ const EMPTY_EDITOR: EditorState = {
   slug: '',
   excerpt: '',
   content: '## Introduction\n\nWrite your article in **Markdown** here...\n\n### Key Takeaways\n- Point one\n- Point two\n',
-  coverImage: '/images/Software Developement.png',
+  coverImage: '/images/software-development.png',
   category: 'Engineering',
   tags: 'Next.js, Architecture',
   author: 'VaidexTech Engineering',

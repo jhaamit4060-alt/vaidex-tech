@@ -175,16 +175,18 @@ export function AboutPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
             >
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/30 text-brand-600 dark:text-brand-400 text-sm font-medium mb-6">
-                About Us
+              <span className="section-eyebrow inline-block text-brand-600 dark:text-brand-400 mb-4">
+                About VaidexTech
               </span>
-              <h1 id="about-hero-heading" className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-neutral-900 dark:text-white mb-6">
-                We Build Technology That
-                <br />
-                <span className="gradient-text">Simplifies Business</span>
+              <h1 id="about-hero-heading" className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-neutral-900 dark:text-white mb-6">
+                We Build Software That Simplifies Business.
               </h1>
-              <p className="text-lg sm:text-xl lg:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-xl mb-10">
-                We design and build intelligent software, business automation systems and digital experiences that help ambitious businesses simplify operations and accelerate growth.
+              <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-xl mb-5">
+                We design and ship custom CRMs, internal tools, storefronts, and workflow automation for teams that have outgrown spreadsheets and rigid SaaS subscriptions.
+              </p>
+              <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed max-w-xl pl-4 border-l-2 border-brand-500/70 mb-10">
+                <strong className="font-semibold text-neutral-800 dark:text-neutral-200">Why Vaidex?</strong>{' '}
+                The name comes from <em>Vaidehi</em> — a quiet nod to our roots in the Mithila region, paired with practical, modern software engineering.
               </p>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <Button size="lg" asChild className="gap-2 min-w-[200px]">
@@ -222,7 +224,7 @@ export function AboutPage() {
                         <div className="text-xs text-neutral-500 dark:text-neutral-400">Type-Safe Code</div>
                       </div>
                       <div className="p-4 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl rounded-2xl border border-neutral-200 dark:border-neutral-800">
-                        <div className="text-2xl font-bold text-brand-600 dark:text-brand-400">React 18</div>
+                        <div className="text-2xl font-bold text-brand-600 dark:text-brand-400">React 19</div>
                         <div className="text-xs text-neutral-500 dark:text-neutral-400">Modern UI</div>
                       </div>
                       <div className="p-4 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl rounded-2xl border border-neutral-200 dark:border-neutral-800">

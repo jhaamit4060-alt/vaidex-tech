@@ -84,7 +84,7 @@ export async function createPost(input: CreateBlogPostInput): Promise<BlogPost> 
     title: input.title.trim(),
     excerpt: input.excerpt.trim(),
     content: input.content,
-    coverImage: input.coverImage?.trim() || '/images/Software Developement.png',
+    coverImage: input.coverImage?.trim() || '/images/software-development.png',
     category: input.category.trim() || 'Engineering',
     tags: input.tags || [],
     author: input.author?.trim() || 'VaidexTech Engineering',

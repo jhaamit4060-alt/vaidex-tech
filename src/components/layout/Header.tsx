@@ -95,28 +95,28 @@ export function Header() {
               )}
               aria-label="VaidexTech - Home"
             >
-              <span className="relative flex h-8 w-8 items-center justify-center">
+              <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-600 to-indigo-500 shadow-sm shadow-brand-600/25">
                 <svg
-                  className="h-8 w-8 text-brand-600"
-                  viewBox="0 0 32 32"
+                  className="h-5 w-5 text-white"
+                  viewBox="0 0 24 24"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   aria-hidden="true"
                 >
-                  <rect width="32" height="32" rx="8" fill="currentColor" opacity="0.1" />
                   <path
-                    d="M16 8L22 16L16 24"
+                    d="M4.5 5.5L12 19L19.5 5.5"
                     stroke="currentColor"
-                    strokeWidth="2.5"
+                    strokeWidth="2.8"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                   <path
-                    d="M10 16H22"
+                    d="M9 5.5L12 11L15 5.5"
                     stroke="currentColor"
-                    strokeWidth="2.5"
+                    strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    opacity="0.55"
                   />
                 </svg>
               </span>

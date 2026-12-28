@@ -15,10 +15,10 @@ const divisionIconMap: Record<string, typeof Database> = {
 };
 
 const divisionImages: Record<string, string> = {
-  'business-automation': '/images/Dark Mode Leads Pipeline CRM Dashboard.png',
-  'custom-software': '/images/Software Developement.png',
-  'website-ecommerce': '/images/3D E-Commerce Shopping Experience.png',
-  'ai-solutions': '/images/Isometric AI Automation Workflow.png',
+  'business-automation': '/images/leadify-crm-dashboard.png',
+  'custom-software': '/images/software-development.png',
+  'website-ecommerce': '/images/ecommerce-3d-experience.png',
+  'ai-solutions': '/images/ai-automation-workflow.png',
 };
 
 export function ServicesPreview() {

@@ -18,8 +18,8 @@ const industryIcons: Record<string, string> = {
 };
 
 const industryImages: Record<string, string> = {
-  healthcare: '/images/DENTAL CLINIC.png',
-  hospitality: '/images/kgb hotels.png',
+  healthcare: '/images/dental-clinic.png',
+  hospitality: '/images/kgb-hotels.png',
   education: '/images/industry-education.jpg',
   'retail-ecommerce': '/images/ambica-silver-house.png',
   'real-estate': '/images/industry-real-estate.jpg',

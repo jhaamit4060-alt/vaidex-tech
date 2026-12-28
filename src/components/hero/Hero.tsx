@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
@@ -14,10 +14,33 @@ import {
 import { Button } from '@/components/ui/Button';
 import { Magnetic } from '@/components/ui/Magnetic';
 
-const HeroOrbCanvas = dynamic(
-  () => import('@/components/three/HeroOrbCanvas').then(m => m.HeroOrbCanvas),
-  { ssr: false }
-);
+/**
+ * Background video on the right ~55% of the hero (desktop only).
+ * Mounted 300ms after hydration, like the reference site.
+ * Put your own files at public/videos/hero.webm and public/videos/hero.mp4
+ */
+function HeroVideo({ reducedMotion }: { reducedMotion: boolean }) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), 300);
+    return () => clearTimeout(t);
+  }, []);
+  if (!ready || reducedMotion) return null;
+  return (
+    <div className="absolute inset-0 z-0 pointer-events-none hidden md:block" aria-hidden="true">
+      <video
+        className="absolute right-0 top-0 h-full w-[55%] object-cover"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="none"
+      >
+        <source src="/videos/hero.mp4" type="video/mp4" />
+      </video>
+    </div>
+  );
+}
 
 const trustBadges = [
   { icon: Lock, label: '100% Code Ownership' },
@@ -64,7 +87,16 @@ export function Hero() {
       aria-labelledby="hero-heading"
     >
       <GridBackground />
-      {!prefersReducedMotion && <HeroOrbCanvas />}
+      <HeroVideo reducedMotion={!!prefersReducedMotion} />
+      {/* Left-to-right fade so text stays readable over the video */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-[1] pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(90deg, #0a0a0a, #0a0a0a 55%, rgba(10,10,10,0.8) 68%, rgba(10,10,10,0.3) 85%, rgba(10,10,10,0))',
+        }}
+      />
 
       <div className="relative z-10 w-full mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-20 lg:py-28">
         <div className="max-w-2xl">
