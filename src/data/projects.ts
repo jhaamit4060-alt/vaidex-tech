@@ -71,9 +71,9 @@ export const projects: Project[] = [
     solution: 'We developed a full-featured e-commerce platform with a visually rich product catalog, secure payment gateway integration (Razorpay), order tracking, inventory management, and automated order confirmation via WhatsApp and email. The design reflects the premium, traditional nature of the brand while providing a modern shopping experience.',
     impact: 'Razorpay Checkout + Automated WhatsApp Orders',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Razorpay', 'Vercel', 'PostgreSQL'],
-    thumbnail: "/images/kas-laddoo.png",
+    thumbnail: "/images/kas-laddoo.jpg",
     images: [
-      "/images/kas-laddoo.png",
+      "/images/kas-laddoo.jpg",
     ],
     liveUrl: 'https://kas-s-laddoo.vercel.app/',
     isClientProject: true,

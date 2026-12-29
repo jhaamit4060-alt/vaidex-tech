@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
@@ -21,23 +22,62 @@ import { Magnetic } from '@/components/ui/Magnetic';
  */
 function HeroVideo({ reducedMotion }: { reducedMotion: boolean }) {
   const [ready, setReady] = useState(false);
+  const [canPlay, setCanPlay] = useState(false);
+
   useEffect(() => {
-    const t = setTimeout(() => setReady(true), 300);
+    const t = setTimeout(() => setReady(true), 200);
     return () => clearTimeout(t);
   }, []);
-  if (!ready || reducedMotion) return null;
+
+  if (reducedMotion) {
+    return (
+      <div className="absolute inset-0 z-0 pointer-events-none hidden md:block" aria-hidden="true">
+        <div className="absolute right-0 top-0 h-full w-[55%]">
+          <Image
+            src="/images/leadify-crm-dashboard.png"
+            alt=""
+            fill
+            priority
+            sizes="55vw"
+            className="object-cover opacity-50"
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="absolute inset-0 z-0 pointer-events-none hidden md:block" aria-hidden="true">
-      <video
-        className="absolute right-0 top-0 h-full w-[55%] object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="none"
+      <div
+        className={`absolute right-0 top-0 h-full w-[55%] transition-opacity duration-700 ${
+          canPlay ? 'opacity-0' : 'opacity-45'
+        }`}
       >
-        <source src="/videos/hero.mp4" type="video/mp4" />
-      </video>
+        <Image
+          src="/images/leadify-crm-dashboard.png"
+          alt=""
+          fill
+          priority
+          sizes="55vw"
+          className="object-cover"
+        />
+      </div>
+      {ready && (
+        <video
+          className={`absolute right-0 top-0 h-full w-[55%] object-cover transition-opacity duration-700 ${
+            canPlay ? 'opacity-100' : 'opacity-0'
+          }`}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/images/leadify-crm-dashboard.png"
+          onCanPlay={() => setCanPlay(true)}
+        >
+          <source src="/videos/hero.mp4" type="video/mp4" />
+        </video>
+      )}
     </div>
   );
 }
@@ -83,7 +123,7 @@ export function Hero() {
 
   return (
     <section
-      className="relative flex items-center min-h-screen overflow-hidden bg-neutral-950 pt-16"
+      className="relative flex items-center min-h-[88svh] md:min-h-screen overflow-hidden bg-neutral-950 pt-16"
       aria-labelledby="hero-heading"
     >
       <GridBackground />

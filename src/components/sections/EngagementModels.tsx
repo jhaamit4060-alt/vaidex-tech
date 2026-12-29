@@ -170,7 +170,7 @@ export function EngagementModels() {
 
                   <div
                     className={cn(
-                      'py-3 px-4 rounded-xl border text-sm font-semibold',
+                      'py-3 px-4 rounded-xl border text-sm font-semibold tabular-nums',
                       tier.featured
                         ? 'bg-white/5 border-white/10 text-emerald-300'
                         : 'bg-white dark:bg-neutral-950 border-neutral-200/80 dark:border-neutral-800 text-neutral-900 dark:text-white'

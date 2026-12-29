@@ -34,6 +34,26 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveDropdown(null);
+        setIsMobileMenuOpen(false);
+      }
+    };
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setActiveDropdown(null);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
   const dropdownItems: Record<string, typeof navigationItems> = {
     solutions: [
       { label: 'Business Automation & CRM', href: '/solutions#business-automation' },
@@ -123,10 +143,14 @@ export function Header() {
               <span className="hidden sm:block">VaidexTech</span>
             </Link>
 
-            <div className="hidden lg:flex items-center gap-1">
+            <div className="hidden lg:flex items-center gap-1" ref={dropdownRef}>
               {navigationItems.map(item => {
                 const hasDropdown = !!dropdownItems[item.href.replace('/', '')];
                 const isActive = activeDropdown === item.href.replace('/', '');
+                const isCurrentRoute =
+                  pathname === item.href ||
+                  (item.href !== '/' && pathname.startsWith(`${item.href}/`)) ||
+                  (item.href === '/company' && ['/about', '/blog', '/contact'].some(p => pathname.startsWith(p)));
 
                 if (hasDropdown) {
                   const dropdownKey = item.href.replace('/', '');
@@ -145,7 +169,10 @@ export function Header() {
                           isDarkHeroUnscrolled
                             ? 'text-neutral-300 hover:text-white hover:bg-white/10'
                             : 'text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800',
-                          isActive && (isDarkHeroUnscrolled ? 'text-brand-300 bg-white/10' : 'text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/30')
+                          (isActive || isCurrentRoute) &&
+                            (isDarkHeroUnscrolled
+                              ? 'text-brand-300 bg-white/10'
+                              : 'text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/30')
                         )}
                         aria-expanded={isActive}
                         aria-haspopup="true"
@@ -158,7 +185,6 @@ export function Header() {
                       <AnimatePresence>
                         {isActive && (
                           <motion.div
-                            ref={dropdownRef}
                             id={`${dropdownKey}-dropdown`}
                             initial={{ opacity: 0, y: -6 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -195,7 +221,11 @@ export function Header() {
                       'px-3 py-2 text-sm font-medium rounded-xl transition-colors whitespace-nowrap',
                       isDarkHeroUnscrolled
                         ? 'text-neutral-300 hover:text-white hover:bg-white/10'
-                        : 'text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                        : 'text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800',
+                      isCurrentRoute &&
+                        (isDarkHeroUnscrolled
+                          ? 'text-brand-300 bg-white/10'
+                          : 'text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/30')
                     )}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >

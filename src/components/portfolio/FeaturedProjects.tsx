@@ -29,20 +29,28 @@ export function FeaturedProjects() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
-          className="text-center mb-16 lg:mb-20"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 lg:mb-16"
         >
-          <span className="section-eyebrow inline-block px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-400 mb-4">
-            Selected Work
-          </span>
-          <h2
-            id="projects-heading"
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white mb-5 tracking-tight"
-          >
-            Projects That <span className="gradient-text">Matter</span>
-          </h2>
-          <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-            Real software systems and digital experiences engineered for real businesses — built for speed, reliability, and measurable ROI.
-          </p>
+          <div className="max-w-2xl">
+            <span className="section-eyebrow inline-block px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-400 mb-4">
+              Selected Work
+            </span>
+            <h2
+              id="projects-heading"
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white mb-4 tracking-tight"
+            >
+              Projects That <span className="gradient-text">Matter</span>
+            </h2>
+            <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Real software systems and digital experiences engineered for real businesses — built for speed, reliability, and measurable ROI.
+            </p>
+          </div>
+          <Button size="lg" variant="outline" asChild className="gap-2 shrink-0 self-start md:self-auto">
+            <Link href="/portfolio">
+              View All Projects
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Button>
         </motion.div>
 
         {/* Projects Grid - 2x2 on desktop, 2-col tablet, 1-col mobile */}
@@ -171,21 +179,6 @@ export function FeaturedProjects() {
             );
           })}
         </div>
-
-        {/* View All Projects Button */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          className="mt-16 text-center"
-        >
-          <Button size="xl" variant="outline" asChild className="gap-2">
-            <Link href="/portfolio">
-              View All Projects
-              <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </Link>
-          </Button>
-        </motion.div>
       </div>
     </section>
   );

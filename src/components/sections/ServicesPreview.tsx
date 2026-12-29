@@ -24,7 +24,7 @@ const divisionImages: Record<string, string> = {
 export function ServicesPreview() {
   return (
     <section
-      className="py-20 lg:py-28 bg-[#F8FAFC] dark:bg-neutral-950 border-t border-neutral-200/60 dark:border-neutral-800/80 relative overflow-hidden"
+      className="py-20 lg:py-28 bg-white dark:bg-neutral-950 border-t border-neutral-200/60 dark:border-neutral-800/80 relative overflow-hidden"
       aria-labelledby="services-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

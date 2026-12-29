@@ -181,15 +181,8 @@ select option {
 
 @layer base {
   :focus-visible {
-    outline: none;
-    ring: 2px;
-    ring-color: #6366f1;
-    ring-offset: 2px;
-    ring-offset-color: white;
-  }
-
-  .dark :focus-visible {
-    ring-offset-color: #0a0a0a;
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
   }
 
   ::selection {

@@ -13,7 +13,8 @@ import {
   budgetOptions,
   type ContactFormData,
 } from '@/lib/validation';
-import { ArrowRight, CheckCircle2, AlertCircle, Loader2, Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowRight, CheckCircle2, AlertCircle, Loader2, Mail, Phone, MapPin, Video } from 'lucide-react';
+import { DiscoveryCallBooking } from '@/components/contact/DiscoveryCallBooking';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { companyInfo } from '@/data/company';
 import { siteConfig } from '@/config/site';
@@ -22,6 +23,8 @@ import { trackEvent } from '@/lib/analytics';
 export function ContactSection() {
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
+  const [showCallBooking, setShowCallBooking] = useState(false);
+  const [preferredSlot, setPreferredSlot] = useState('');
 
   const {
     register,
@@ -53,7 +56,10 @@ export function ContactSection() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          ...data,
+          ...(preferredSlot ? { preferredSlot } : {}),
+        }),
       });
 
       const result = await response.json();
@@ -228,6 +234,29 @@ export function ContactSection() {
                     {...register('description')}
                     required
                   />
+
+                  {/* Optional Discovery Call Slot */}
+                  <div className="space-y-3">
+                    <button
+                      type="button"
+                      onClick={() => setShowCallBooking(prev => !prev)}
+                      className="inline-flex items-center gap-2 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition-colors"
+                    >
+                      <Video className="w-4 h-4" aria-hidden="true" />
+                      {showCallBooking
+                        ? 'Hide 20-min discovery call scheduler'
+                        : preferredSlot
+                          ? `Discovery call slot: ${preferredSlot} (change)`
+                          : '+ Optional: Also pick a 20-min discovery call slot'}
+                    </button>
+
+                    {showCallBooking && (
+                      <DiscoveryCallBooking
+                        selectedSlot={preferredSlot}
+                        onSelectSlot={setPreferredSlot}
+                      />
+                    )}
+                  </div>
 
                   <Button
                     type="submit"

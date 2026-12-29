@@ -33,7 +33,7 @@ export const clients: Client[] = [
   {
     id: 'kas-laddoo',
     name: "KAS's Laddoo",
-    logo: '/clients/kas-laddoo-logo.svg',
+    logo: '/images/kas-laddoo.jpg',
     website: 'https://kas-s-laddoo.vercel.app/',
     industry: 'Food & E-commerce',
     description: 'Traditional Indian sweets brand with online ordering and nationwide delivery.',
