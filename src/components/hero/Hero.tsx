@@ -16,8 +16,8 @@ import { Button } from '@/components/ui/Button';
 import { Magnetic } from '@/components/ui/Magnetic';
 
 /**
- * Background video on the right ~55% of the hero (desktop only).
- * Mounted 300ms after hydration, like the reference site.
+ * Background video: full-bleed on mobile, right ~55% on tablet/desktop.
+ * Mounted 200ms after hydration; falls back to static image on reduced motion or Data Saver / 2G.
  * Put your own files at public/videos/hero.webm and public/videos/hero.mp4
  */
 function HeroVideo({ reducedMotion }: { reducedMotion: boolean }) {
@@ -25,20 +25,29 @@ function HeroVideo({ reducedMotion }: { reducedMotion: boolean }) {
   const [canPlay, setCanPlay] = useState(false);
 
   useEffect(() => {
+    const conn = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }
+    ).connection;
+    if (conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g') {
+      return;
+    }
+
     const t = setTimeout(() => setReady(true), 200);
     return () => clearTimeout(t);
   }, []);
 
   if (reducedMotion) {
     return (
-      <div className="absolute inset-0 z-0 pointer-events-none hidden md:block" aria-hidden="true">
-        <div className="absolute right-0 top-0 h-full w-[55%]">
+      <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+        <div className="absolute right-0 top-0 h-full w-full md:w-[55%]">
           <Image
             src="/images/leadify-crm-dashboard.png"
             alt=""
             fill
             priority
-            sizes="55vw"
+            sizes="(max-width: 767px) 100vw, 55vw"
             className="object-cover opacity-50"
           />
         </div>
@@ -47,9 +56,9 @@ function HeroVideo({ reducedMotion }: { reducedMotion: boolean }) {
   }
 
   return (
-    <div className="absolute inset-0 z-0 pointer-events-none hidden md:block" aria-hidden="true">
+    <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
       <div
-        className={`absolute right-0 top-0 h-full w-[55%] transition-opacity duration-700 ${
+        className={`absolute right-0 top-0 h-full w-full md:w-[55%] transition-opacity duration-700 ${
           canPlay ? 'opacity-0' : 'opacity-45'
         }`}
       >
@@ -58,13 +67,13 @@ function HeroVideo({ reducedMotion }: { reducedMotion: boolean }) {
           alt=""
           fill
           priority
-          sizes="55vw"
+          sizes="(max-width: 767px) 100vw, 55vw"
           className="object-cover"
         />
       </div>
       {ready && (
         <video
-          className={`absolute right-0 top-0 h-full w-[55%] object-cover transition-opacity duration-700 ${
+          className={`absolute right-0 top-0 h-full w-full md:w-[55%] object-cover transition-opacity duration-700 ${
             canPlay ? 'opacity-100' : 'opacity-0'
           }`}
           autoPlay
@@ -128,14 +137,19 @@ export function Hero() {
     >
       <GridBackground />
       <HeroVideo reducedMotion={!!prefersReducedMotion} />
-      {/* Left-to-right fade so text stays readable over the video */}
+      {/* Left-to-right fade on tablet/desktop so text stays readable over the video */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-[1] pointer-events-none"
+        className="hidden md:block absolute inset-0 z-[1] pointer-events-none"
         style={{
           background:
             'linear-gradient(90deg, #0a0a0a, #0a0a0a 55%, rgba(10,10,10,0.8) 68%, rgba(10,10,10,0.3) 85%, rgba(10,10,10,0))',
         }}
+      />
+      {/* Mobile-only scrim so text stays readable over the full-bleed video */}
+      <div
+        aria-hidden="true"
+        className="md:hidden absolute inset-0 z-[1] pointer-events-none bg-neutral-950/70"
       />
 
       <div className="relative z-10 w-full mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-20 lg:py-28">
