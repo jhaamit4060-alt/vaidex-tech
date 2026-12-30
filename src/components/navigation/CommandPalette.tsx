@@ -52,6 +52,7 @@ export function CommandPalette() {
       { id: 'nav-products', title: 'Proprietary Products', subtitle: 'Leadify CRM, Kyra ERP, Mindora Wellness', group: 'Navigation', href: '/products', icon: Briefcase },
       { id: 'nav-portfolio', title: 'Portfolio & Case Studies', subtitle: '13+ production systems delivered', group: 'Navigation', href: '/portfolio', icon: Briefcase },
       { id: 'nav-blog', title: 'Engineering Blog', subtitle: 'Architecture, AI & automation insights', group: 'Navigation', href: '/blog', icon: BookOpen },
+      { id: 'nav-careers', title: 'Careers & Open Roles', subtitle: 'Join VaidexTech engineering & AI teams', group: 'Navigation', href: '/careers', icon: Briefcase },
       { id: 'nav-industries', title: 'Industries We Serve', subtitle: 'Healthcare, Hospitality, Education, Retail', group: 'Navigation', href: '/industries', icon: Globe },
       { id: 'nav-about', title: 'About VaidexTech', subtitle: 'Founder-led engineering & delivery model', group: 'Navigation', href: '/about', icon: FileText },
       { id: 'nav-contact', title: 'Contact & Book Discovery Call', subtitle: 'Start a project or schedule a 20-min call', group: 'Navigation', href: '/contact', icon: Calendar },

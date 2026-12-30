@@ -12,19 +12,29 @@ import { projects } from '@/data/projects';
 import { industries } from '@/data/industries';
 import { faqs } from '@/data/faq';
 import { getPublishedPosts } from '@/lib/blog';
+import { getOpenJobs } from '@/lib/jobs';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const posts = await getPublishedPosts();
+  const [posts, jobs] = await Promise.all([getPublishedPosts(), getOpenJobs()]);
   const baseUrl = siteConfig.url;
+
+  const timestamps = [
+    ...posts.map(p => new Date(p.updatedAt).getTime()),
+    ...jobs.map(j => new Date(j.updatedAt).getTime()),
+  ].filter(Number.isFinite);
+  const lastUpdated =
+    timestamps.length > 0
+      ? new Date(Math.max(...timestamps)).toISOString()
+      : new Date().toISOString();
 
   const lines: string[] = [
     `# ${siteConfig.name} — Complete Knowledge Base`,
     '',
     `> ${siteConfig.tagline} ${siteConfig.description}`,
     '',
-    `Source: ${baseUrl} | Concise index: ${baseUrl}/llms.txt`,
+    `Source: ${baseUrl} | Concise index: ${baseUrl}/llms.txt | Last Updated: ${lastUpdated}`,
     '',
     '---',
     '',
@@ -151,10 +161,36 @@ export async function GET() {
     }
   }
 
+  lines.push('---', '', '## 9. Careers & Open Roles', '');
+  lines.push(`Careers Portal: ${baseUrl}/careers`);
+  lines.push('');
+  if (jobs.length > 0) {
+    for (const job of jobs) {
+      lines.push(`### ${job.title}`);
+      lines.push(`- **URL**: ${baseUrl}/careers/${job.slug}`);
+      lines.push(
+        `- **Department**: ${job.department} | **Work Mode**: ${job.workMode} | **Type**: ${job.employmentType}`
+      );
+      lines.push(
+        `- **Location**: ${job.location} | **Experience**: ${job.experience}${job.salaryRange ? ` | **Compensation**: ${job.salaryRange}` : ''}`
+      );
+      if (job.skills.length > 0) {
+        lines.push(`- **Skills**: ${job.skills.join(', ')}`);
+      }
+      lines.push(`- **Summary**: ${job.summary}`);
+      lines.push('');
+    }
+  } else {
+    lines.push(
+      `No open positions are currently listed. General applications can be submitted via ${baseUrl}/contact.`
+    );
+    lines.push('');
+  }
+
   return new Response(lines.join('\n'), {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+      'Cache-Control': 'public, max-age=0, s-maxage=0, must-revalidate',
     },
   });
 }

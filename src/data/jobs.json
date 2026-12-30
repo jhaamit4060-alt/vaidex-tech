@@ -1,0 +1,27 @@
+[
+  {
+    "id": "job-1740000002000",
+    "slug": "ai-automation-engineer",
+    "title": "AI & Workflow Automation Engineer",
+    "department": "AI & Automation",
+    "location": "Remote (India)",
+    "workMode": "Remote",
+    "employmentType": "Full-time",
+    "experience": "1–4 years",
+    "salaryRange": "₹10L – ₹18L / year",
+    "summary": "Build production AI agents, RAG knowledge pipelines, and WhatsApp/CRM automation workflows that eliminate manual operations for our clients.",
+    "description": "## About the Role\n\nWe help businesses replace manual follow-ups, data entry, and fragmented tools with reliable AI-powered systems. As an **AI & Workflow Automation Engineer**, you will design and deploy production LLM agents, RAG systems, and event-driven automations.\n\n## What You'll Do\n- Build multi-step AI agents, structured extraction pipelines, and RAG systems over business documents.\n- Integrate LLMs with **WhatsApp Business Cloud API**, CRMs, email, and internal ERP databases.\n- Evaluate prompt accuracy, latency, token costs, and fallback guardrails for production reliability.\n- Build internal tooling and client-facing dashboards in TypeScript or Python.\n\n## What We're Looking For\n- Proven experience shipping LLM applications or workflow automations in production.\n- Strong proficiency in **TypeScript/Node.js** or **Python**.\n- Familiarity with vector search, structured outputs, webhooks, and API integrations.\n- Pragmatic engineering mindset focused on reliability and measurable ROI.\n\n## Perks & Culture\n- Direct impact on client transformations across Healthcare, Real Estate, and SaaS.\n- Budget for AI tools, APIs, and continuous learning.\n- 100% remote flexibility with founder-level mentorship.",
+    "skills": [
+      "AI Agents",
+      "TypeScript",
+      "Python",
+      "RAG",
+      "WhatsApp Cloud API",
+      "Automation"
+    ],
+    "status": "open",
+    "featured": false,
+    "createdAt": "2026-12-22T09:00:00.000Z",
+    "updatedAt": "2026-12-30T07:22:31.767Z"
+  }
+]

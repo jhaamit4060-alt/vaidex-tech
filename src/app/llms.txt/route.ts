@@ -6,12 +6,22 @@ import { projects } from '@/data/projects';
 import { industries } from '@/data/industries';
 import { faqs } from '@/data/faq';
 import { getPublishedPosts } from '@/lib/blog';
+import { getOpenJobs } from '@/lib/jobs';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const posts = await getPublishedPosts();
+  const [posts, jobs] = await Promise.all([getPublishedPosts(), getOpenJobs()]);
   const baseUrl = siteConfig.url;
+
+  const timestamps = [
+    ...posts.map(p => new Date(p.updatedAt).getTime()),
+    ...jobs.map(j => new Date(j.updatedAt).getTime()),
+  ].filter(Number.isFinite);
+  const lastUpdated =
+    timestamps.length > 0
+      ? new Date(Math.max(...timestamps)).toISOString()
+      : new Date().toISOString();
 
   const lines: string[] = [
     `# ${siteConfig.name}`,
@@ -21,6 +31,7 @@ export async function GET() {
     `- Website: ${baseUrl}`,
     `- Full LLM Context: ${baseUrl}/llms-full.txt`,
     `- Sitemap: ${baseUrl}/sitemap.xml`,
+    `- Last Updated: ${lastUpdated}`,
     `- Location: ${siteConfig.location}`,
     `- Contact Email: ${siteConfig.email}`,
     `- Phone / WhatsApp: ${siteConfig.phone}`,
@@ -68,6 +79,18 @@ export async function GET() {
   }
   lines.push('');
 
+  if (jobs.length > 0) {
+    lines.push('## Open Careers & Job Openings');
+    lines.push('');
+    for (const job of jobs) {
+      const salaryPart = job.salaryRange ? ` | ${job.salaryRange}` : '';
+      lines.push(
+        `- [${job.title}](${baseUrl}/careers/${job.slug}) (${job.department} • ${job.workMode} • ${job.employmentType} • ${job.location} • ${job.experience}${salaryPart}): ${job.summary}`
+      );
+    }
+    lines.push('');
+  }
+
   if (posts.length > 0) {
     lines.push('## Published Articles');
     lines.push('');
@@ -91,6 +114,7 @@ export async function GET() {
   lines.push(`- [Products](${baseUrl}/products): Leadify CRM, Kyra Enterprises ERP, Mindora, and upcoming SaaS products.`);
   lines.push(`- [Portfolio](${baseUrl}/portfolio): Client case studies and live deployments.`);
   lines.push(`- [Industries](${baseUrl}/industries): Sector-specific solutions for healthcare, hospitality, education, retail, and more.`);
+  lines.push(`- [Careers](${baseUrl}/careers): Open engineering, AI, design, and growth roles at ${siteConfig.name}.`);
   lines.push(`- [About](${baseUrl}/about): Company mission, engineering philosophy, values, and leadership.`);
   lines.push(`- [Blog](${baseUrl}/blog): Technical guides and engineering insights.`);
   lines.push(`- [Contact](${baseUrl}/contact): Project inquiry form and discovery call booking.`);
@@ -98,7 +122,7 @@ export async function GET() {
   return new Response(lines.join('\n'), {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+      'Cache-Control': 'public, max-age=0, s-maxage=0, must-revalidate',
     },
   });
 }

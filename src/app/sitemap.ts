@@ -2,6 +2,9 @@ import { MetadataRoute } from 'next';
 import { siteConfig } from '@/lib/seo';
 import { projects } from '@/data/projects';
 import { getPublishedPosts } from '@/lib/blog';
+import { getOpenJobs } from '@/lib/jobs';
+
+export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url;
@@ -12,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/products',
     '/portfolio',
     '/blog',
+    '/careers',
     '/industries',
     '/about',
     '/contact',
@@ -39,5 +43,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.75,
   }));
 
-  return [...staticPages, ...caseStudyPages, ...blogPages];
+  const openJobs = await getOpenJobs();
+  const careerPages = openJobs.map(job => ({
+    url: `${baseUrl}/careers/${job.slug}`,
+    lastModified: new Date(job.updatedAt),
+    changeFrequency: 'weekly' as const,
+    priority: 0.75,
+  }));
+
+  return [...staticPages, ...caseStudyPages, ...blogPages, ...careerPages];
 }

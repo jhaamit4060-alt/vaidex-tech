@@ -12,6 +12,7 @@ export const navigationItems: NavigationItem[] = [
 export const footerNavigation = {
   company: [
     { label: 'About Us', href: '/about' },
+    { label: 'Careers', href: '/careers' },
     { label: 'Our Solutions', href: '/solutions' },
     { label: 'Products', href: '/products' },
     { label: 'Portfolio', href: '/portfolio' },

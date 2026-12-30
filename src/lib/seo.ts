@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import type { BlogPost, Industry, Product, SEOData, ServiceDivision } from '@/types';
+import type { BlogPost, Industry, JobPosting, Product, SEOData, ServiceDivision } from '@/types';
 import { siteConfig as baseSiteConfig } from '@/config/site';
 import { companyInfo, teamMembers } from '@/data/company';
 
@@ -378,5 +378,48 @@ export function generateProjectSchema(project: {
       '@id': `${siteConfig.url}/#organization`,
       name: project.author,
     },
+  };
+}
+
+export function generateJobPostingSchema(job: JobPosting) {
+  const employmentTypeMap: Record<string, string> = {
+    'Full-time': 'FULL_TIME',
+    'Part-time': 'PART_TIME',
+    Contract: 'CONTRACTOR',
+    Internship: 'INTERN',
+  };
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: job.title,
+    description: job.summary,
+    datePosted: job.createdAt,
+    employmentType: employmentTypeMap[job.employmentType] || 'FULL_TIME',
+    hiringOrganization: {
+      '@type': 'Organization',
+      '@id': `${siteConfig.url}/#organization`,
+      name: siteConfig.name,
+      sameAs: siteConfig.url,
+    },
+    ...(job.workMode === 'Remote'
+      ? {
+          jobLocationType: 'TELECOMMUTE',
+          applicantLocationRequirements: {
+            '@type': 'Country',
+            name: 'India',
+          },
+        }
+      : {
+          jobLocation: {
+            '@type': 'Place',
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: job.location,
+              addressCountry: 'IN',
+            },
+          },
+        }),
+    url: `${siteConfig.url}/careers/${job.slug}`,
   };
 }

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createPost, getAllPosts, getPublishedPosts } from '@/lib/blog';
 import { isAdminAuthenticated } from '@/lib/admin-auth';
+import { revalidateSiteContent } from '@/lib/revalidate';
 
 const createPostSchema = z.object({
   title: z.string().min(3, 'Title must be at least 3 characters').max(200),
@@ -53,6 +54,7 @@ export async function POST(request: NextRequest) {
     }
 
     const post = await createPost(parsed.data);
+    revalidateSiteContent({ blogSlug: post.slug });
     return NextResponse.json({ post }, { status: 201 });
   } catch (error) {
     return NextResponse.json(

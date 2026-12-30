@@ -77,6 +77,7 @@ export function Header() {
     ],
     company: [
       { label: 'About Us', href: '/about' },
+      { label: 'Careers', href: '/careers' },
       { label: 'Engineering Blog', href: '/blog' },
       { label: 'Contact & Consultation', href: '/contact' },
     ],
@@ -150,7 +151,7 @@ export function Header() {
                 const isCurrentRoute =
                   pathname === item.href ||
                   (item.href !== '/' && pathname.startsWith(`${item.href}/`)) ||
-                  (item.href === '/company' && ['/about', '/blog', '/contact'].some(p => pathname.startsWith(p)));
+                  (item.href === '/company' && ['/about', '/careers', '/blog', '/contact'].some(p => pathname.startsWith(p)));
 
                 if (hasDropdown) {
                   const dropdownKey = item.href.replace('/', '');

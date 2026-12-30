@@ -210,3 +210,40 @@ export interface BlogPost {
   createdAt: string;
   updatedAt: string;
 }
+
+export type WorkMode = 'Remote' | 'Hybrid' | 'On-site';
+export type EmploymentType = 'Full-time' | 'Part-time' | 'Contract' | 'Internship';
+export type JobStatus = 'draft' | 'open' | 'closed';
+
+export interface JobPosting {
+  id: string;
+  slug: string;
+  title: string;
+  department: string;
+  location: string;
+  workMode: WorkMode;
+  employmentType: EmploymentType;
+  experience: string;
+  salaryRange?: string;
+  summary: string;
+  description: string;
+  skills: string[];
+  applyUrl?: string;
+  status: JobStatus;
+  featured: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface JobApplication {
+  id: string;
+  jobSlug: string;
+  jobTitle: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  portfolioUrl: string;
+  experience: string;
+  coverNote: string;
+  createdAt: string;
+}

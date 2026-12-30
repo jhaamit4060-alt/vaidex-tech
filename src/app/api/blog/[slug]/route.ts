@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { deletePost, getPostBySlug, updatePost } from '@/lib/blog';
 import { isAdminAuthenticated } from '@/lib/admin-auth';
+import { revalidateSiteContent } from '@/lib/revalidate';
 
 const updatePostSchema = z.object({
   title: z.string().min(3).max(200).optional(),
@@ -53,6 +54,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
     if (!updated) {
       return NextResponse.json({ message: 'Post not found' }, { status: 404 });
     }
+    revalidateSiteContent({ blogSlug: updated.slug, previousBlogSlug: slug });
     return NextResponse.json({ post: updated });
   } catch (error) {
     return NextResponse.json(
@@ -73,5 +75,6 @@ export async function DELETE(_request: NextRequest, { params }: RouteContext) {
   if (!deleted) {
     return NextResponse.json({ message: 'Post not found' }, { status: 404 });
   }
+  revalidateSiteContent({ previousBlogSlug: slug });
   return NextResponse.json({ success: true });
 }

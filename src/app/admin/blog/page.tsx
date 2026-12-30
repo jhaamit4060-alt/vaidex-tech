@@ -327,6 +327,11 @@ export default function AdminBlogPage() {
               New Article
             </Button>
             <Button variant="ghost" size="sm" asChild className="gap-1.5">
+              <Link href="/admin/careers">
+                Careers Admin
+              </Link>
+            </Button>
+            <Button variant="ghost" size="sm" asChild className="gap-1.5">
               <Link href="/blog" target="_blank">
                 View Live Blog
                 <ExternalLink className="w-3.5 h-3.5" />
