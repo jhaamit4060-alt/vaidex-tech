@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { navigationItems } from '@/data/navigation';
 import { useTheme } from './ThemeProvider';
 import {
@@ -110,38 +111,14 @@ export function Header() {
           <div className="flex items-center gap-8 lg:gap-12">
             <Link
               href="/"
-              className={cn(
-                'flex items-center gap-2 text-xl font-bold hover:opacity-80 transition-opacity',
-                isDarkHeroUnscrolled ? 'text-white' : 'text-neutral-900 dark:text-white'
-              )}
+              className="flex items-center hover:opacity-90 transition-opacity"
               aria-label="VaidexTech - Home"
             >
-              <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-600 to-indigo-500 shadow-sm shadow-brand-600/25">
-                <svg
-                  className="h-5 w-5 text-white"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M4.5 5.5L12 19L19.5 5.5"
-                    stroke="currentColor"
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M9 5.5L12 11L15 5.5"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    opacity="0.55"
-                  />
-                </svg>
-              </span>
-              <span className="hidden sm:block">VaidexTech</span>
+              <BrandLogo
+                variant={isDarkHeroUnscrolled ? 'dark' : 'auto'}
+                size="md"
+                hideWordmarkOnMobile
+              />
             </Link>
 
             <div className="hidden lg:flex items-center gap-1" ref={dropdownRef}>

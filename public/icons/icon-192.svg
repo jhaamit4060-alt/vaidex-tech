@@ -1,5 +1,15 @@
-<svg width="192" height="192" viewBox="0 0 192 192" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="192" height="192" rx="32" fill="#4f46e5"/>
-  <path d="M96 48L132 96L96 144" stroke="white" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round"/>
-  <path d="M60 96H132" stroke="white" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192" fill="none">
+  <defs>
+    <linearGradient id="vt-192-bg" x1="0" y1="0" x2="192" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="vt-192-accent" x1="102" y1="48" x2="150" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="44" fill="url(#vt-192-bg)"/>
+  <polygon points="42,51 68.4,51 92.4,113.4 115.8,51 132.6,51 98.4,141 80.4,141" fill="#FFFFFF"/>
+  <polygon points="138.6,51 155.4,51 121.2,141 104.4,141" fill="url(#vt-192-accent)"/>
 </svg>

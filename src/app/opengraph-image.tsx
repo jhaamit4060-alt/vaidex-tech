@@ -30,21 +30,23 @@ export default function OpenGraphImage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             <div
               style={{
-                width: '48px',
-                height: '48px',
+                width: '52px',
+                height: '52px',
                 borderRadius: '14px',
-                background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
+                background: 'linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%)',
+                border: '1px solid rgba(255,255,255,0.16)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '26px',
-                fontWeight: 800,
               }}
             >
-              →
+              <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+                <polygon points="8,14 19,14 29,40.5 39,14 46,14 31.5,51 24,51" fill="#FFFFFF" />
+                <polygon points="48.5,14 56,14 41.5,51 34,51" fill="#818CF8" />
+              </svg>
             </div>
-            <span style={{ fontSize: '28px', fontWeight: 700, letterSpacing: '-0.02em' }}>
-              {siteConfig.name}
+            <span style={{ fontSize: '30px', fontWeight: 800, letterSpacing: '-0.03em' }}>
+              Vaidex<span style={{ color: '#818cf8', fontWeight: 700 }}>Tech</span>
             </span>
           </div>
           <div

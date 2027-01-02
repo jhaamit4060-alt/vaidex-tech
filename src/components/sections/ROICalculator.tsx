@@ -23,12 +23,12 @@ export function ROICalculator() {
     const months = years * 12;
     const totalSaasSpend = teamSize * perSeatCost * months;
     // Typical custom CRM / internal platform one-time investment scales modestly with complexity
-    const customBuildCost = teamSize <= 25 ? 125000 : teamSize <= 60 ? 175000 : 225000;
-    // Hosting + managed maintenance estimate (~₹2,500/mo)
-    const infraCost = 2500 * months;
+    const customBuildCost = teamSize <= 25 ? 29999 : teamSize <= 60 ? 49999 : 79999;
+    // Hosting + managed maintenance estimate (~₹1,499/mo)
+    const infraCost = 1499 * months;
     const totalCustomCost = customBuildCost + infraCost;
     const netSavings = totalSaasSpend - totalCustomCost;
-    const breakEvenMonths = Math.max(1, Math.ceil(customBuildCost / Math.max(1, teamSize * perSeatCost - 2500)));
+    const breakEvenMonths = Math.max(1, Math.ceil(customBuildCost / Math.max(1, teamSize * perSeatCost - 1499)));
 
     return {
       totalSaasSpend,
@@ -190,7 +190,7 @@ export function ROICalculator() {
                     {formatINR(stats.totalCustomCost)}
                   </p>
                   <p className="text-[11px] text-neutral-400 mt-1">
-                    Includes ~{formatINR(stats.customBuildCost)} one-time build + ₹2,500/mo hosting
+                    Includes ~{formatINR(stats.customBuildCost)} one-time build + ₹1,499/mo care & hosting
                   </p>
                 </div>
               </div>
@@ -212,7 +212,7 @@ export function ROICalculator() {
 
             <div className="pt-6 relative">
               <Button size="lg" className="w-full gap-2" asChild>
-                <Link href="/contact?service=business-automation&budget=75k-1.5l">
+                <Link href="/contact?service=business-automation&budget=10k-25k">
                   Lock In Your Custom Build Scope
                   <ArrowRight className="w-4 h-4" />
                 </Link>

@@ -53,6 +53,6 @@ export const faqs: FAQItem[] = [
   {
     id: 'faq-10',
     question: 'How much does a project cost, and what post-launch warranty is included?',
-    answer: 'Rapid websites and storefronts typically start between ₹25k–₹75k (2–4 weeks), custom CRM & WhatsApp automation systems range from ₹75k–₹2.5L (4–8 weeks), and full-stack SaaS/AI platforms are scoped in transparent milestones. Every launch includes a 90-day bug-free warranty plus optional SLA support.',
+    answer: 'We keep pricing genuinely startup-friendly: clean business websites start at just ₹4,999, online storefronts with Razorpay & WhatsApp alerts start at ₹14,999, custom Leadify CRM & WhatsApp automation start at ₹14,999–₹24,999, AI support bots start at ₹14,999, and custom GST ERPs or SaaS MVPs are scoped flexibly to fit your budget in easy milestones. Every project includes full code ownership, a 90-day bug-free warranty, and optional care plans starting at ₹1,499/month.',
   },
 ];

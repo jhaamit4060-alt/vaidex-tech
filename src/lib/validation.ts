@@ -16,12 +16,11 @@ export const contactFormSchema = z.object({
 export type ContactFormData = z.infer<typeof contactFormSchema>;
 
 export const budgetOptions = [
-  { value: '25k-75k', label: '₹25,000 – ₹75,000 (Rapid Website / Storefront)' },
-  { value: '75k-1.5l', label: '₹75,000 – ₹1,50,000 (Custom CRM / Workflow Automation)' },
-  { value: '1.5l-3l', label: '₹1,50,000 – ₹3,00,000 (Full-Stack Web App / SaaS MVP)' },
-  { value: '3l-7.5l', label: '₹3,00,000 – ₹7,50,000 (Multi-Tenant SaaS / AI System)' },
-  { value: 'above-7.5l', label: '₹7,50,000+ (Dedicated Engineering Partnership)' },
-  { value: 'discuss', label: 'Need Scope & Architecture Guidance First' },
+  { value: 'under-10k', label: '₹4,999 – ₹10,000 (Starter Business Website / Landing Page)' },
+  { value: '10k-25k', label: '₹10,000 – ₹25,000 (E-commerce Store / WhatsApp / CRM Starter)' },
+  { value: '25k-60k', label: '₹25,000 – ₹60,000 (Custom CRM / GST Billing / AI Support Bot)' },
+  { value: '60k-plus', label: '₹60,000+ (Full ERP / Custom SaaS / Mobile-Ready Web App)' },
+  { value: 'discuss', label: 'Flexible Budget — Help Me Choose the Best Plan' },
 ] as const;
 
 export const industryOptions = [

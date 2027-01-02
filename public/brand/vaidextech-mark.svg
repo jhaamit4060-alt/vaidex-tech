@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="vt-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="vt-accent" x1="34" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#vt-bg)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" stroke="white" stroke-opacity="0.12" stroke-width="1.5"/>
+  <!-- Primary crisp white geometric V -->
+  <polygon points="14,17 22.8,17 30.8,37.8 38.6,17 44.2,17 32.8,47 26.8,47" fill="#FFFFFF"/>
+  <!-- Signature Indigo velocity-cut accent blade -->
+  <polygon points="46.2,17 51.8,17 40.4,47 34.8,47" fill="url(#vt-accent)"/>
+</svg>

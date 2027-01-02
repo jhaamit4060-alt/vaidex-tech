@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { footerNavigation } from '@/data/navigation';
 import { companyInfo } from '@/data/company';
 
@@ -37,14 +38,8 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 lg:gap-10">
           <div className="col-span-2 lg:col-span-2">
-            <Link href="/" className="flex items-center gap-2.5 text-xl font-bold text-white mb-6" aria-label="VaidexTech - Home">
-              <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-indigo-500 shadow-sm shadow-brand-500/25">
-                <svg className="h-5 w-5 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M4.5 5.5L12 19L19.5 5.5" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M9 5.5L12 11L15 5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.55" />
-                </svg>
-              </span>
-              <span>VaidexTech</span>
+            <Link href="/" className="inline-flex items-center mb-6 hover:opacity-90 transition-opacity" aria-label="VaidexTech - Home">
+              <BrandLogo variant="dark" size="lg" />
             </Link>
             <p className="text-slate-400 text-sm max-w-xs mb-6 leading-relaxed">
               {companyInfo.description}

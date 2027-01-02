@@ -6,6 +6,7 @@ import { ThemeProvider } from './ThemeProvider';
 import { CommandPalette } from '@/components/navigation/CommandPalette';
 import { AnalyticsScripts } from '@/components/layout/AnalyticsScripts';
 import { ScrollProgressBar } from '@/components/animations/ScrollProgressBar';
+import { WhatsAppSupportWidget } from '@/components/contact/WhatsAppSupportWidget';
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
@@ -14,6 +15,7 @@ export function Providers({ children }: { children: ReactNode }) {
         <ScrollProgressBar />
         {children}
         <CommandPalette />
+        <WhatsAppSupportWidget />
         <AnalyticsScripts />
       </ThemeProvider>
     </MotionConfig>
