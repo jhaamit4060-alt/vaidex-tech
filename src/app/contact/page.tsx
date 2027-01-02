@@ -8,9 +8,16 @@ import {
 } from '@/lib/seo';
 
 export const metadata: Metadata = generateMetadata({
-  title: 'Contact Us',
-  description: 'Get in touch with VaidexTech. Discuss your project, request a quote, or learn more about our services.',
+  title: 'Start Your Project — Free Architecture Call',
+  description:
+    'Talk to VaidexTech engineers about your custom CRM, software, or AI automation project. Get a transparent scope, timeline, and estimate within 24 hours.',
   canonical: '/contact',
+  keywords: [
+    'hire custom software developers India',
+    'custom CRM quote',
+    'book software architecture call',
+    'contact VaidexTech',
+  ],
 });
 
 export default function ContactLayout() {

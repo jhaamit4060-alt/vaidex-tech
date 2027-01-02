@@ -3,11 +3,13 @@ import type { BlogPost, Industry, JobPosting, Product, SEOData, ServiceDivision 
 import { siteConfig as baseSiteConfig } from '@/config/site';
 import { companyInfo, teamMembers } from '@/data/company';
 
+const normalizedSiteUrl = baseSiteConfig.url.replace(/\/+$/, '');
+
 export const siteConfig = {
   name: baseSiteConfig.name,
   tagline: baseSiteConfig.tagline,
   description: baseSiteConfig.description,
-  url: baseSiteConfig.url,
+  url: normalizedSiteUrl,
   ogImage: '/opengraph-image',
   twitterHandle: baseSiteConfig.twitterHandle,
   email: baseSiteConfig.email,
@@ -15,38 +17,124 @@ export const siteConfig = {
   address: baseSiteConfig.location,
 };
 
+export const DEFAULT_KEYWORDS = [
+  'custom software development India',
+  'custom CRM development',
+  'AI workflow automation',
+  'WhatsApp Business API automation',
+  'SaaS product engineering',
+  'GST billing and ERP software',
+  'business process automation',
+  'Next.js web application development',
+  'no per-user SaaS fee CRM',
+  'VaidexTech',
+];
+
+function resolveAbsoluteUrl(pathOrUrl: string): string {
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  const normalizedPath = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`;
+  return `${siteConfig.url}${normalizedPath}`;
+}
+
 export function generateMetadata(seo: SEOData): Metadata {
-  const title = seo.title ? `${seo.title} | ${siteConfig.name}` : siteConfig.name;
+  const title = seo.absoluteTitle
+    ? seo.title
+    : seo.title
+      ? `${seo.title} | ${siteConfig.name}`
+      : siteConfig.name;
   const description = seo.description || siteConfig.description;
-  const canonical = seo.canonical ? `${siteConfig.url}${seo.canonical}` : siteConfig.url;
+  const canonical = seo.canonical
+    ? resolveAbsoluteUrl(seo.canonical)
+    : siteConfig.url;
   const ogTitle = seo.ogTitle || title;
   const ogDescription = seo.ogDescription || description;
-  const ogImage = seo.ogImage ? `${siteConfig.url}${seo.ogImage}` : `${siteConfig.url}${siteConfig.ogImage}`;
+  const ogImage = seo.ogImage
+    ? resolveAbsoluteUrl(seo.ogImage)
+    : resolveAbsoluteUrl(siteConfig.ogImage);
+  const keywords = seo.keywords?.length
+    ? Array.from(new Set([...seo.keywords, ...DEFAULT_KEYWORDS]))
+    : DEFAULT_KEYWORDS;
+  const shouldIndex = !seo.noIndex;
+  const shouldFollow = !seo.noFollow;
+
+  const verification: Metadata['verification'] = {};
+  if (process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION) {
+    verification.google = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+  }
+  if (process.env.NEXT_PUBLIC_BING_VERIFICATION) {
+    verification.other = {
+      'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFICATION,
+    };
+  }
 
   return {
     metadataBase: new URL(siteConfig.url),
+    applicationName: siteConfig.name,
     title,
     description,
+    keywords,
+    authors: (seo.authors?.length ? seo.authors : [siteConfig.name]).map(name => ({
+      name,
+      url: siteConfig.url,
+    })),
+    creator: siteConfig.name,
+    publisher: siteConfig.name,
+    category: seo.section || 'Technology & Software Development',
+    formatDetection: {
+      email: false,
+      address: false,
+      telephone: false,
+    },
     robots: {
-      index: !seo.noIndex,
-      follow: !seo.noFollow,
+      index: shouldIndex,
+      follow: shouldFollow,
+      googleBot: {
+        index: shouldIndex,
+        follow: shouldFollow,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
     },
-    openGraph: {
-      type: 'website',
-      locale: 'en_IN',
-      url: canonical,
-      siteName: siteConfig.name,
-      title: ogTitle,
-      description: ogDescription,
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: ogTitle,
-        },
-      ],
-    },
+    openGraph:
+      seo.ogType === 'article'
+        ? {
+            type: 'article',
+            locale: 'en_IN',
+            url: canonical,
+            siteName: siteConfig.name,
+            title: ogTitle,
+            description: ogDescription,
+            publishedTime: seo.publishedTime,
+            modifiedTime: seo.modifiedTime,
+            authors: seo.authors,
+            section: seo.section,
+            tags: seo.tags,
+            images: [
+              {
+                url: ogImage,
+                width: 1200,
+                height: 630,
+                alt: ogTitle,
+              },
+            ],
+          }
+        : {
+            type: 'website',
+            locale: 'en_IN',
+            url: canonical,
+            siteName: siteConfig.name,
+            title: ogTitle,
+            description: ogDescription,
+            images: [
+              {
+                url: ogImage,
+                width: 1200,
+                height: 630,
+                alt: ogTitle,
+              },
+            ],
+          },
     twitter: {
       card: seo.twitterCard || 'summary_large_image',
       site: siteConfig.twitterHandle,
@@ -57,26 +145,42 @@ export function generateMetadata(seo: SEOData): Metadata {
     },
     alternates: {
       canonical,
+      languages: {
+        'en-IN': canonical,
+        en: canonical,
+        'x-default': canonical,
+      },
     },
+    ...(Object.keys(verification).length > 0 ? { verification } : {}),
   };
 }
 
 export function generateOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': ['Organization', 'ProfessionalService'],
     '@id': `${siteConfig.url}/#organization`,
     name: siteConfig.name,
     legalName: siteConfig.name,
     slogan: siteConfig.tagline,
     description: siteConfig.description,
     url: siteConfig.url,
+    priceRange: '₹₹-₹₹₹',
+    image: `${siteConfig.url}/opengraph-image`,
     logo: {
       '@type': 'ImageObject',
-      url: `${siteConfig.url}/icons/icon-512.svg`,
+      url: `${siteConfig.url}/icons/icon-512.png`,
       width: 512,
       height: 512,
     },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '09:30',
+        closes: '19:00',
+      },
+    ],
     sameAs: [
       baseSiteConfig.socialLinks.linkedin,
       baseSiteConfig.socialLinks.twitter,
@@ -293,15 +397,24 @@ export function generateBlogPostSchema(post: BlogPost) {
     post.author.toLowerCase().includes('team') ||
     post.author.toLowerCase().includes('vaidextech');
 
+  const wordCount = post.content
+    ? post.content.trim().split(/\s+/).filter(Boolean).length
+    : undefined;
+  const imageUrl = post.coverImage
+    ? resolveAbsoluteUrl(post.coverImage)
+    : resolveAbsoluteUrl(siteConfig.ogImage);
+
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.seoDescription || post.excerpt,
+    image: [imageUrl],
     datePublished: post.createdAt,
     dateModified: post.updatedAt,
     articleSection: post.category,
     keywords: post.tags.join(', '),
+    ...(wordCount ? { wordCount } : {}),
     inLanguage: 'en-IN',
     author: isTeamOrBrandAuthor
       ? {
@@ -389,12 +502,20 @@ export function generateJobPostingSchema(job: JobPosting) {
     Internship: 'INTERN',
   };
 
+  const postedDate = new Date(job.createdAt);
+  const validThroughDate = new Date(
+    (Number.isFinite(postedDate.getTime()) ? postedDate.getTime() : Date.now()) +
+      90 * 24 * 60 * 60 * 1000
+  );
+
   return {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
     title: job.title,
-    description: job.summary,
+    description: `${job.summary}\n\nSkills: ${job.skills.join(', ')}`,
     datePosted: job.createdAt,
+    validThrough: validThroughDate.toISOString(),
+    directApply: true,
     employmentType: employmentTypeMap[job.employmentType] || 'FULL_TIME',
     hiringOrganization: {
       '@type': 'Organization',

@@ -6,7 +6,8 @@ import { isAdminAuthenticated } from '@/lib/admin-auth';
 import { siteConfig } from '@/config/site';
 
 const TO_EMAIL = process.env.CONTACT_TO_EMAIL || siteConfig.email;
-const FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || 'Careers <onboarding@resend.dev>';
+const FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || 'VaidexTech HR <onboarding@resend.dev>';
+const HR_FROM_EMAIL = process.env.HR_FROM_EMAIL || FROM_EMAIL;
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
@@ -109,10 +110,11 @@ export async function POST(request: NextRequest) {
 
     if (process.env.RESEND_API_KEY) {
       const resend = new Resend(process.env.RESEND_API_KEY);
-      const html = `
+      const internalHtml = `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #1f2937;">
-          <div style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); padding: 24px; border-radius: 12px 12px 0 0;">
+          <div style="background: linear-gradient(135deg, #0f172a 0%, #312e81 100%); padding: 24px; border-radius: 12px 12px 0 0;">
             <h1 style="color: white; margin: 0; font-size: 20px;">New Job Application: ${escapeHtml(job.title)}</h1>
+            <p style="color: #c7d2fe; margin: 6px 0 0; font-size: 13px;">Ref ID: ${escapeHtml(application.id)}</p>
           </div>
           <div style="background: #f9fafb; padding: 24px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 12px 12px;">
             <p><strong>Candidate:</strong> ${escapeHtml(application.fullName)}</p>
@@ -126,22 +128,57 @@ export async function POST(request: NextRequest) {
         </div>
       `;
 
-      await resend.emails
-        .send({
-          from: FROM_EMAIL,
+      const candidateHrHtml = `
+        <!DOCTYPE html>
+        <html>
+          <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; color: #1f2937; max-width: 600px; margin: 0 auto; padding: 20px;">
+            <div style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); padding: 28px; border-radius: 14px 14px 0 0;">
+              <p style="color: #a5b4fc; margin: 0 0 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">${escapeHtml(siteConfig.name)} — HR &amp; Talent Acquisition</p>
+              <h1 style="color: #ffffff; margin: 0; font-size: 22px;">We've received your application!</h1>
+            </div>
+            <div style="background: #ffffff; padding: 28px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 14px 14px;">
+              <p style="margin-top: 0;">Hi <strong>${escapeHtml(application.fullName)}</strong>,</p>
+              <p>Thank you for applying for the <strong>${escapeHtml(job.title)}</strong> role at <strong>${escapeHtml(siteConfig.name)}</strong>. This message confirms that our HR &amp; Engineering team has successfully received your application.</p>
+              <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin: 20px 0;">
+                <p style="margin: 0 0 6px; font-size: 13px; color: #475569;"><strong>Application Reference:</strong> <span style="font-family: monospace; color: #0f172a;">${escapeHtml(application.id)}</span></p>
+                <p style="margin: 0 0 6px; font-size: 13px; color: #475569;"><strong>Role Applied For:</strong> ${escapeHtml(job.title)}</p>
+                <p style="margin: 0; font-size: 13px; color: #475569;"><strong>Expected Response Time:</strong> Within 48 business hours</p>
+              </div>
+              <p style="margin-bottom: 8px;"><strong>What happens next?</strong></p>
+              <ol style="margin: 0 0 20px; padding-left: 20px; color: #374151; font-size: 14px;">
+                <li>Our HR &amp; engineering leads review your portfolio and experience directly.</li>
+                <li>Shortlisted candidates are invited for a 45-minute practical walkthrough.</li>
+                <li>Final founder &amp; culture conversation followed by a quick decision.</li>
+              </ol>
+              <p style="margin-bottom: 0;">Warm regards,<br /><strong>HR &amp; Talent Acquisition Team</strong><br />${escapeHtml(siteConfig.name)}<br /><span style="font-size: 13px; color: #6b7280;">${escapeHtml(siteConfig.email)} | ${escapeHtml(siteConfig.url)}</span></p>
+            </div>
+          </body>
+        </html>
+      `;
+
+      await Promise.allSettled([
+        resend.emails.send({
+          from: HR_FROM_EMAIL,
           to: TO_EMAIL,
           subject: `New Application: ${application.fullName} — ${job.title}`,
-          html,
+          html: internalHtml,
           replyTo: application.email,
-        })
-        .catch(() => {});
+        }),
+        resend.emails.send({
+          from: HR_FROM_EMAIL,
+          to: application.email,
+          subject: `Application Received: ${job.title} — ${siteConfig.name} HR`,
+          html: candidateHrHtml,
+          replyTo: TO_EMAIL,
+        }),
+      ]);
     }
 
     return NextResponse.json(
       {
         success: true,
         application,
-        message: 'Application submitted successfully! Our team will review your profile and reach out.',
+        message: `Hi ${application.fullName}, we have received your application for ${job.title}. Our HR team will review your profile and reach out within 48 hours.`,
       },
       { status: 201 }
     );

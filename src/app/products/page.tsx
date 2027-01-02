@@ -9,9 +9,17 @@ import {
 import { products } from '@/data/products';
 
 export const metadata: Metadata = generateMetadata({
-  title: 'Products',
-  description: 'Discover our own products including Leadify CRM for lead management and business workflow automation, plus upcoming SaaS products in development.',
+  title: 'Leadify CRM & Business Software Products',
+  description:
+    'Discover Leadify CRM for WhatsApp lead automation, Kyra GST ERP, Mindora, and custom business products engineered to cut manual work and SaaS costs.',
   canonical: '/products',
+  keywords: [
+    'Leadify CRM',
+    'WhatsApp lead management CRM',
+    'GST billing ERP India',
+    'Mindora wellness platform',
+    'custom business software products',
+  ],
 });
 
 export default function ProductsLayout() {

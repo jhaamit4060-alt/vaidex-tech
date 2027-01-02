@@ -8,9 +8,16 @@ import {
 } from '@/lib/seo';
 
 export const metadata: Metadata = generateMetadata({
-  title: 'About Us',
-  description: 'Learn about VaidexTech — our mission, vision, values, development philosophy, and the team behind our technology solutions.',
+  title: 'About Us — Founder-Led Software & AI Studio',
+  description:
+    'Meet VaidexTech: a founder-led Indian engineering studio building custom CRMs, SaaS, and AI automation with Day-1 GitHub access and a 90-day warranty.',
   canonical: '/about',
+  keywords: [
+    'about VaidexTech',
+    'Indian custom software studio',
+    'founder-led engineering team',
+    '100% code ownership software agency',
+  ],
 });
 
 export default function AboutLayout() {

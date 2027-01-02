@@ -14,10 +14,16 @@ import { Rocket, Code2, Globe2, Sparkles, ArrowRight } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = buildSeoMetadata({
-  title: 'Careers — Join Our Engineering Team',
+  title: 'Careers — Remote Software & AI Engineering Jobs',
   description:
-    'Explore open roles at VaidexTech. Build custom CRMs, AI workflow agents, and production SaaS products with high ownership and remote-first flexibility.',
+    'Join VaidexTech to build production CRMs, AI workflow agents, and SaaS platforms. Explore remote-first engineering, design, and growth roles in India.',
   canonical: '/careers',
+  keywords: [
+    'remote software engineer jobs India',
+    'Next.js TypeScript careers',
+    'AI automation engineer jobs',
+    'VaidexTech careers',
+  ],
 });
 
 const cultureHighlights = [

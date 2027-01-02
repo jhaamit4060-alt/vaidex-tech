@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { contactFormSchema, budgetOptions, industryOptions, serviceOptions } from '@/lib/validation';
 import { siteConfig } from '@/config/site';
+import { createContactEnquiry } from '@/lib/enquiries';
 
 const TO_EMAIL = process.env.CONTACT_TO_EMAIL || siteConfig.email;
 const FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || 'Contact Form <onboarding@resend.dev>';
@@ -81,6 +82,21 @@ export async function POST(request: NextRequest) {
     }
 
     const data = validationResult.data;
+
+    // Persist enquiry directly to MongoDB (contact_enquiries) for the Admin Panel
+    await createContactEnquiry({
+      fullName: data.fullName,
+      companyName: data.companyName,
+      email: data.email,
+      phone: data.phone,
+      industry: getIndustryLabel(data.industry),
+      service: getServiceLabel(data.service),
+      budget: getBudgetLabel(data.budget),
+      preferredSlot: data.preferredSlot,
+      description: data.description,
+    }).catch(err => {
+      console.error('Failed to persist contact enquiry:', err);
+    });
 
     const emailHtml = `
       <!DOCTYPE html>

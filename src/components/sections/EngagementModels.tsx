@@ -19,11 +19,11 @@ const engagementTiers = [
     description:
       'Clean, fast, mobile-first websites and online stores built to bring you direct WhatsApp enquiries, bookings, and orders — at a startup-friendly price.',
     deliverables: [
+      '1-Year Free Domain (.com / .in) provided by VaidexTech + SSL',
       'Modern mobile-first design (fast Next.js, no slow bloat)',
       'Direct WhatsApp, call & Razorpay/UPI payment setup',
       'Google-friendly local SEO & fast loading speed',
       'Easy content updates + 100% website ownership',
-      'Free guidance on domain & low-cost hosting',
     ],
     ctaLabel: 'Get a Quick Quote',
     ctaHref: '/contact?service=website-ecommerce&budget=under-10k',

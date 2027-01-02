@@ -11,10 +11,16 @@ import { BlogListClient } from '@/components/blog/BlogListClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = buildSeoMetadata({
-  title: 'Engineering Blog & Insights',
+  title: 'Custom CRM, AI & Software Engineering Blog',
   description:
-    'Technical deep-dives on custom CRM architecture, AI workflow automation, GST billing systems, and eliminating per-seat SaaS costs.',
+    'Practical guides on custom CRM architecture, WhatsApp Business API automation, AI agents, GST ERP design, and cutting recurring per-seat SaaS costs.',
   canonical: '/blog',
+  keywords: [
+    'custom CRM architecture blog',
+    'WhatsApp Cloud API guide',
+    'AI workflow automation tutorials',
+    'GST ERP engineering India',
+  ],
 });
 
 export default async function BlogPage() {

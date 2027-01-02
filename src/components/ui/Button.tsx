@@ -123,7 +123,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {!isLoading && leftIcon && (
           <span className="flex items-center" aria-hidden="true">{leftIcon}</span>
         )}
-        <span>{children}</span>
+        <span className="inline-flex items-center justify-center gap-1.5">{children}</span>
         {!isLoading && rightIcon && (
           <span className="flex items-center" aria-hidden="true">{rightIcon}</span>
         )}

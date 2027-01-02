@@ -94,7 +94,13 @@ export function Header() {
     hoverTimeoutRef.current = setTimeout(() => setActiveDropdown(null), 200);
   };
 
-  const isDarkHeroUnscrolled = pathname === '/' && !isScrolled;
+  if (pathname?.startsWith('/admin')) {
+    return null;
+  }
+
+  const hasDarkHero =
+    pathname === '/' || Boolean(pathname && pathname.startsWith('/careers/') && pathname !== '/careers/');
+  const isDarkHeroUnscrolled = hasDarkHero && !isScrolled;
 
   return (
     <header

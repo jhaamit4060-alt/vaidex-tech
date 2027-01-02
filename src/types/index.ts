@@ -157,10 +157,19 @@ export interface SocialLink {
 export interface SEOData {
   title: string;
   description: string;
+  /** Set true to use `title` verbatim without appending `| VaidexTech` */
+  absoluteTitle?: boolean;
+  keywords?: string[];
   canonical?: string;
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  authors?: string[];
+  section?: string;
+  tags?: string[];
   twitterCard?: 'summary_large_image' | 'summary' | 'player' | 'app';
   noIndex?: boolean;
   noFollow?: boolean;
@@ -246,4 +255,94 @@ export interface JobApplication {
   experience: string;
   coverNote: string;
   createdAt: string;
+}
+
+export type BillingDocumentType = 'quotation' | 'proforma' | 'invoice';
+export type BillingStatus = 'draft' | 'sent' | 'approved' | 'paid' | 'overdue';
+export type GstMode = 'none' | 'cgst_sgst' | 'igst';
+export type DiscountType = 'flat' | 'percent';
+
+export interface BillingLineItem {
+  id: string;
+  name: string;
+  description?: string;
+  hsnSac?: string;
+  quantity: number;
+  unitPrice: number;
+  isComplimentary?: boolean;
+  isIncluded?: boolean;
+  badge?: string;
+}
+
+export interface BillingDocument {
+  id: string;
+  documentNumber: string;
+  type: BillingDocumentType;
+  status: BillingStatus;
+  issueDate: string;
+  validUntil: string;
+  clientName: string;
+  clientCompany?: string;
+  clientEmail?: string;
+  clientPhone?: string;
+  clientAddress?: string;
+  clientGstin?: string;
+  placeOfSupply?: string;
+  clientRefId?: string;
+  projectTitle: string;
+  items: BillingLineItem[];
+  packageTotalOverride?: number;
+  complimentaryPerks: string[];
+  policies?: string[];
+  discountType: DiscountType;
+  discountValue: number;
+  gstMode: GstMode;
+  gstRate: number;
+  amountPaid: number;
+  paymentTerms: string;
+  bankDetails?: string;
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface BusinessProfile {
+  companyName: string;
+  tagline: string;
+  email: string;
+  phone: string;
+  website: string;
+  address: string;
+  gstin?: string;
+  pan?: string;
+  bankAccountName?: string;
+  bankName?: string;
+  bankAccountNumber?: string;
+  bankIfsc?: string;
+  upiId?: string;
+  signatoryName?: string;
+  signatoryTitle?: string;
+  defaultPaymentTerms: string;
+  defaultNotes: string;
+  defaultPolicies?: string[];
+  updatedAt: string;
+}
+
+export type EnquiryStatus = 'new' | 'contacted' | 'quoted' | 'won' | 'closed';
+
+export interface ContactEnquiry {
+  id: string;
+  fullName: string;
+  companyName?: string;
+  email: string;
+  phone: string;
+  industry: string;
+  service: string;
+  budget: string;
+  preferredSlot?: string;
+  description: string;
+  status: EnquiryStatus;
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
 }

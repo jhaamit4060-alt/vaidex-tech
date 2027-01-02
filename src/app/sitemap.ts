@@ -9,23 +9,27 @@ export const dynamic = 'force-dynamic';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url;
 
-  const staticPages = [
-    '',
-    '/solutions',
-    '/products',
-    '/portfolio',
-    '/blog',
-    '/careers',
-    '/industries',
-    '/about',
-    '/contact',
-    '/privacy-policy',
-    '/terms',
-  ].map(path => ({
+  const staticRoutes: Array<{
+    path: string;
+    priority: number;
+    changeFrequency: NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
+  }> = [
+    { path: '', priority: 1.0, changeFrequency: 'weekly' },
+    { path: '/solutions', priority: 0.9, changeFrequency: 'weekly' },
+    { path: '/products', priority: 0.9, changeFrequency: 'weekly' },
+    { path: '/portfolio', priority: 0.85, changeFrequency: 'weekly' },
+    { path: '/industries', priority: 0.85, changeFrequency: 'monthly' },
+    { path: '/blog', priority: 0.85, changeFrequency: 'daily' },
+    { path: '/careers', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/about', priority: 0.75, changeFrequency: 'monthly' },
+    { path: '/contact', priority: 0.85, changeFrequency: 'monthly' },
+  ];
+
+  const staticPages: MetadataRoute.Sitemap = staticRoutes.map(({ path, priority, changeFrequency }) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: path === '' ? 1 : 0.8,
+    changeFrequency,
+    priority,
   }));
 
   const caseStudyPages = projects.map(project => ({

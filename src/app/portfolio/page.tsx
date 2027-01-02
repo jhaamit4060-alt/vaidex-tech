@@ -8,9 +8,16 @@ import {
 } from '@/lib/seo';
 
 export const metadata: Metadata = generateMetadata({
-  title: 'Portfolio',
-  description: 'Explore our selected client projects and internal products across healthcare, hospitality, education, e-commerce, and technology sectors.',
+  title: 'Client Case Studies & Live Software Portfolio',
+  description:
+    'See 12+ live production systems we built across healthcare, hospitality, education, retail, and ERP — real client problems solved with measurable results.',
   canonical: '/portfolio',
+  keywords: [
+    'software development case studies',
+    'custom CRM portfolio',
+    'Next.js production projects',
+    'ERP and e-commerce case studies India',
+  ],
 });
 
 export default function PortfolioLayout() {

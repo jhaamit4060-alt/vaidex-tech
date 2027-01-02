@@ -9,9 +9,18 @@ import {
 import { serviceDivisions } from '@/data/services';
 
 export const metadata: Metadata = generateMetadata({
-  title: 'Solutions',
-  description: 'Explore our four specialized divisions: Business Automation & CRM, Custom Software & SaaS Development, Website & E-commerce Solutions, and AI-Powered Business Solutions.',
+  title: 'Custom CRM, Software & AI Automation Solutions',
+  description:
+    'Explore our 4 engineering divisions: custom CRMs & WhatsApp automation, SaaS & ERP systems, high-converting web & e-commerce, and AI agents built for ROI.',
   canonical: '/solutions',
+  keywords: [
+    'custom CRM development',
+    'business workflow automation',
+    'custom SaaS development',
+    'WhatsApp Business Cloud API',
+    'AI agents for business',
+    'e-commerce development India',
+  ],
 });
 
 export default function SolutionsLayout() {

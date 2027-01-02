@@ -23,10 +23,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = generateMetadata({
-  title: siteConfig.tagline,
-  description: siteConfig.description,
-  ogTitle: siteConfig.name,
-  ogDescription: siteConfig.description,
+  title: 'VaidexTech — Custom Software, CRM & AI Automation',
+  absoluteTitle: true,
+  description:
+    'Custom CRMs, WhatsApp & AI workflow automation, SaaS platforms, and e-commerce systems built for real ROI — 100% code ownership, zero per-user SaaS fees.',
+  canonical: '/',
+  ogTitle: 'VaidexTech — Custom Software, CRM & AI Automation',
+  ogDescription:
+    'Custom CRMs, WhatsApp & AI workflow automation, SaaS platforms, and e-commerce systems built for real ROI — 100% code ownership, zero per-user SaaS fees.',
   ogImage: siteConfig.ogImage,
 });
 

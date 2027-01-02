@@ -31,12 +31,23 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     });
   }
 
+  const resolvedTitle = post.seoTitle || post.title;
+  const resolvedDescription = post.seoDescription || post.excerpt;
+
   return buildSeoMetadata({
-    title: post.seoTitle || post.title,
-    description: post.seoDescription || post.excerpt,
+    title: resolvedTitle,
+    description: resolvedDescription,
     canonical: `/blog/${post.slug}`,
-    ogTitle: post.seoTitle || post.title,
-    ogDescription: post.seoDescription || post.excerpt,
+    ogTitle: resolvedTitle,
+    ogDescription: resolvedDescription,
+    ogImage: post.coverImage || siteConfig.ogImage,
+    ogType: 'article',
+    publishedTime: post.createdAt,
+    modifiedTime: post.updatedAt,
+    authors: [post.author],
+    section: post.category,
+    tags: post.tags,
+    keywords: [post.category, ...post.tags],
   });
 }
 

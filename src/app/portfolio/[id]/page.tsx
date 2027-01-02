@@ -43,12 +43,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     });
   }
 
+  const metaDescription = project.impact
+    ? `${project.description} Impact: ${project.impact}.`.slice(0, 160)
+    : project.description.slice(0, 160);
+
   return buildSeoMetadata({
     title: `${project.title} — Case Study`,
-    description: project.description,
+    description: metaDescription,
     canonical: `/portfolio/${project.id}`,
-    ogTitle: `${project.title} | ${siteConfig.name}`,
-    ogDescription: project.overview,
+    ogTitle: `${project.title} — Case Study | ${siteConfig.name}`,
+    ogDescription: metaDescription,
+    ogImage: project.thumbnail || siteConfig.ogImage,
+    keywords: [
+      project.title,
+      project.category,
+      ...project.technologies,
+      'software case study',
+    ],
   });
 }
 

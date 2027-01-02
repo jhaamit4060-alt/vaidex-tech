@@ -10,12 +10,23 @@ import { HowWeWork } from '@/components/sections/HowWeWork';
 import { Testimonials } from '@/components/sections/Testimonials';
 import { FAQSection } from '@/components/sections/FAQSection';
 import { ContactSection } from '@/components/sections/ContactSection';
-import { generateMetadata, siteConfig, generateFAQSchema } from '@/lib/seo';
+import { generateMetadata, generateFAQSchema } from '@/lib/seo';
 import { faqs } from '@/data/faq';
 
 export const metadata: Metadata = generateMetadata({
-  title: siteConfig.tagline,
-  description: siteConfig.description,
+  title: 'VaidexTech — Custom Software, CRM & AI Automation',
+  absoluteTitle: true,
+  description:
+    'Custom CRMs, WhatsApp & AI workflow automation, SaaS platforms, and e-commerce systems built for real ROI — 100% code ownership, zero per-user SaaS fees.',
+  canonical: '/',
+  keywords: [
+    'custom software development company India',
+    'custom CRM software',
+    'AI business automation',
+    'WhatsApp CRM automation',
+    'SaaS development agency',
+    'GST billing ERP',
+  ],
 });
 
 export default function HomePage() {
